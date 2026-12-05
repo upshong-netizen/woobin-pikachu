@@ -2428,7 +2428,6 @@
           ? `<button class="evolve-btn" type="button" data-evolve="${c.id}">✨ 진화하기! (3장 → 1장)</button>`
           : `<div class="evo-hint">3장 모으면 ${evoCard.name} ✨ (${EVOLVE_COST - cnt}장 더)</div>`;
       }
-      if (c.desc) el.title = c.desc;
       el.innerHTML = `
         <span class="rarity-tag">${c.rarity}</span>
         ${cnt > 0 ? `<span class="count-tag">x${cnt}</span>` : ""}
