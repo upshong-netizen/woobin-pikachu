@@ -1624,7 +1624,7 @@
     </div>
     <div class="field-note">요일에 따라 출발 목표가 바뀌어요 — 평일은 위 시간, 토요일·일요일은 각각의 시간을 씁니다.</div>
     <div class="field"><label>최종 선물 목표 종수 (도감 몇 종을 모으면 선물인가요?)</label><input type="number" id="setGoalCount" min="1" max="99" step="1" inputmode="numeric" placeholder="36"></div>
-    <div class="field"><label>미션 9가지 (1~4 기본 · 5 아침 상식 · 6~9 저녁)</label><div id="missionInputs"></div></div>
+    <div class="field"><label>미션 9가지 (1~4 아침 · 5 아침 상식 · 6~9 저녁)</label><div id="missionInputs"></div></div>
     <div class="modal-actions">
       <button class="btn-danger" id="resetTodayBtn" type="button">오늘 미션 초기화</button>
       <button class="btn-secondary" id="giveStarBtn" type="button">보너스 ⭐+1</button>
@@ -2215,7 +2215,7 @@
     if (diff <= 15) strip.classList.add("urgent");
   }
 
-  // '아침 상식 듣기'가 몇 번째인지 찾습니다 (새 구조에서는 4번 = 별도 데일리 미션)
+  // '아침 상식 듣기'가 몇 번째인지 찾습니다 (새 구조에서는 4번 = 아침 미션 5번째)
   function storyMissionIndex(missions) {
     const arr = missions || loadKidSettings(activeKid).missions;
     if (!arr || !arr.length) return -1;
