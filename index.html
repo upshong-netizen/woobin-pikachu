@@ -2035,16 +2035,32 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
+  // 처음 설치할 때는 포켓몬 카드만 기본으로 챙겨 주고, 별은 저절로 주지 않습니다.
+  // 별은 아침 미션 5개 / 저녁 미션 4개를 실제로 완료했을 때만 쌓입니다.
   function initStarterIfNew() {
     [ACTIVE_KID].forEach((k) => {
       if (localStorage.getItem(`woobin_pika_k${k}_init`) !== "1") {
-        localStorage.setItem(`woobin_pika_k${k}_stars`, "1");
+        localStorage.setItem(`woobin_pika_k${k}_stars`, "0");
         localStorage.setItem(`woobin_pika_k${k}_cards`, JSON.stringify({ pika: 1 }));
         localStorage.setItem(`woobin_pika_k${k}_init`, "1");
       }
     });
   }
   initStarterIfNew();
+
+  // 예전 버전은 앱을 처음 열 때 ⭐ 1개를 미션 없이 저절로 얹어 주었습니다.
+  // 이제는 미션을 완료해야만 별이 쌓이므로, 그때 자동으로 받은 별 1개를 한 번만 돌려 놓습니다.
+  // (미션으로 모은 별은 그대로 남습니다. 기기마다 한 번만 동작합니다.)
+  function removeStarterStarOnce() {
+    const k = ACTIVE_KID;
+    if (localStorage.getItem(`woobin_pika_k${k}_starter_star_fix`) === "1") return;
+    if (localStorage.getItem(`woobin_pika_k${k}_init`) === "1") {
+      const now = getStars(k);
+      if (now > 0) setStars(k, now - 1);
+    }
+    localStorage.setItem(`woobin_pika_k${k}_starter_star_fix`, "1");
+  }
+  removeStarterStarOnce();
 
   function loadKidSettings(k) {
     try {
@@ -2072,6 +2088,8 @@
     return JSON.parse(JSON.stringify(DEFAULT_KIDS[k]));
   }
 
+  // 날짜가 바뀌면 미션 체크만 지웁니다. 별(stars)은 건드리지 않습니다 —
+  // 별은 미션을 완료했을 때만 쌓이고, 아침이 되어도 저절로 생기지 않습니다.
   function ensureDailyReset(k) {
     const today = getTodayKey();
     const saved = localStorage.getItem(`woobin_pika_k${k}_date`);
