@@ -1438,7 +1438,7 @@
           <img data-art="goal_lego" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="레고 포켓몬 72165">
         </div>
         <div>
-          <div class="goal-count" id="goalCount">0 <span>/ 36종</span></div>
+          <div class="goal-count" id="goalCount">0 <span>/ 80종</span></div>
           <div class="goal-rail"><div class="goal-fill" id="goalFill"></div></div>
           <div class="goal-left" id="goalLeft">도감을 모으면 선물이 가까워져요</div>
           <div class="goal-dots" id="goalDots"></div>
@@ -1450,7 +1450,7 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div style="font-family:'Jua',sans-serif;font-size:18px" id="dexTitle">📖 내 카드 도감</div>
-        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 36종</div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 80종</div>
       </div>
       <div class="poke-grid" id="dexGrid"></div>
     </section>
@@ -1547,7 +1547,7 @@
       <div class="show-fact"><b>831</b><span>피스</span></div>
       <div class="show-fact"><b>2</b><span>피겨 종류</span></div>
       <div class="show-fact"><b id="showPct">0%</b><span>목표 달성</span></div>
-      <div class="show-fact"><b id="showDex">0/36</b><span>도감</span></div>
+      <div class="show-fact"><b id="showDex">0/80</b><span>도감</span></div>
     </div>
 
     <div class="show-photo">
@@ -1619,11 +1619,11 @@
       <div class="field"><label>⛪ 일요일 출발</label><input type="time" id="setDepartSun"></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>토요일 목적지</label><input type="text" id="setDestSat" maxlength="12" placeholder="수영장"></div>
-      <div class="field"><label>일요일 목적지</label><input type="text" id="setDestSun" maxlength="12" placeholder="교회"></div>
+      <div class="field"><label>토요일 목적지</label><input type="text" id="setDestSat" maxlength="12" placeholder="오션키즈"></div>
+      <div class="field"><label>일요일 목적지</label><input type="text" id="setDestSun" maxlength="12" placeholder="하늘가족교회"></div>
     </div>
     <div class="field-note">요일에 따라 출발 목표가 바뀌어요 — 평일은 위 시간, 토요일·일요일은 각각의 시간을 씁니다.</div>
-    <div class="field"><label>최종 선물 목표 종수 (도감 몇 종을 모으면 선물인가요?)</label><input type="number" id="setGoalCount" min="1" max="99" step="1" inputmode="numeric" placeholder="36"></div>
+    <div class="field"><label>최종 선물 목표 종수 (도감 몇 종을 모으면 선물인가요?)</label><input type="number" id="setGoalCount" min="1" max="99" step="1" inputmode="numeric" placeholder="80"></div>
     <div class="field"><label>미션 9가지 (1~4 아침 · 5 아침 상식 · 6~9 저녁)</label><div id="missionInputs"></div></div>
     <div class="modal-actions">
       <button class="btn-danger" id="resetTodayBtn" type="button">오늘 미션 초기화</button>
@@ -1776,13 +1776,13 @@
   const DEFAULT_KIDS = [
     {
       name: "우빈",
-      destName: "학교",
-      departTime: "08:50",
+      destName: "장미유치원",
+      departTime: "09:05",
       departTimeSat: "10:40",
       departTimeSun: "10:30",
-      destNameSat: "수영장",
-      destNameSun: "교회",
-      goalCount: 36,
+      destNameSat: "오션키즈",
+      destNameSun: "하늘가족교회",
+      goalCount: 80,
       // 0~3 아침 준비 미션 · 4 아침 상식(아침 미션 5번째) · 5~8 저녁 미션
       // 저녁은 샤워·양치 → 로션 → 한글 쓰기 → 책 읽기 순서입니다 (2026-12-06 사용자 요청).
       missions: [
@@ -2063,6 +2063,60 @@
   }
   removeStarterStarOnce();
 
+  // ── 부모 설정 기본값 동기화 (버전별) ───────────────────────
+  // DEFAULT_KIDS 의 기본값을 바꾸면 SETTINGS_DEFAULTS_VERSION 을 1 올리고
+  // SETTINGS_DEFAULT_STEPS 에 '바뀌기 전 기본값'을 적어 둡니다.
+  // 기기에 저장된 값이 그 이전 기본값 그대로일 때만 새 기본값으로 바꾸므로,
+  // 부모가 설정 화면에서 직접 바꾼 값은 그대로 두고,
+  // 예전 기본값이 저장된 기기(GitHub Pages 아이패드 등)도 한 번에 새 값으로 따라옵니다.
+  // 미션은 step.missions 에 적은 '이전 기본 미션'과 똑같을 때만 새 기본 미션으로 바꿉니다.
+  const SETTINGS_DEFAULTS_VERSION = 2;
+  const SETTINGS_DEFAULT_STEPS = [
+    {
+      version: 2, // 2026-12-06: 장미유치원 · 오션키즈 · 하늘가족교회 · 도감 80종
+      fields: {
+        destName: "학교",
+        departTime: "08:50",
+        destNameSat: "수영장",
+        destNameSun: "교회",
+        goalCount: 36
+      }
+    }
+  ];
+
+  function sameMissionList(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    return a.every((m, i) => m && b[i] &&
+      String(m.icon || "") === String(b[i].icon || "") &&
+      String(m.name || "") === String(b[i].name || ""));
+  }
+
+  function syncDefaultSettingsOnce() {
+    const k = ACTIVE_KID;
+    const def = DEFAULT_KIDS[k];
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(`woobin_pika_k${k}_settings`) || "null"); } catch (e) { p = null; }
+    if (!p || typeof p !== "object") return; // 저장값이 없으면 새 기본값(DEFAULT_KIDS)을 그대로 씁니다
+    let changed = false;
+    SETTINGS_DEFAULT_STEPS.forEach((step) => {
+      if (!step || step.version > SETTINGS_DEFAULTS_VERSION) return;
+      const flag = `woobin_pika_k${k}_settings_sync_v${step.version}`;
+      if (localStorage.getItem(flag) === "1") return;
+      localStorage.setItem(flag, "1");
+      const fields = step.fields || {};
+      Object.keys(fields).forEach((key) => {
+        if (p[key] === undefined) return; // 저장값에 없으면 loadKidSettings 가 새 기본값을 씁니다
+        if (String(p[key]) === String(fields[key])) { p[key] = def[key]; changed = true; }
+      });
+      if (step.missions && sameMissionList(p.missions, step.missions)) {
+        p.missions = JSON.parse(JSON.stringify(def.missions));
+        changed = true;
+      }
+    });
+    if (changed) localStorage.setItem(`woobin_pika_k${k}_settings`, JSON.stringify(p));
+  }
+  syncDefaultSettingsOnce();
+
   // ── 저녁 미션 순서 (2026-12-06) ───────────────────────────
   // 사용자 요청으로 저녁 미션 순서가 '샤워·양치 → 로션 → 한글 쓰기 → 책 읽기'로 바뀌었습니다.
   // 이미 기기에 저장된 설정(아이패드 localStorage·미니앱 저장값)도 한 번만 새 순서로 맞춰 줍니다.
@@ -2159,16 +2213,16 @@
   function setCards(k, obj) { localStorage.setItem(`woobin_pika_k${k}_cards`, JSON.stringify(obj)); }
 
   function formatDepartKorean(hhmm) {
-    const [hStr, mStr] = (hhmm || "08:50").split(":");
+    const [hStr, mStr] = (hhmm || DEFAULT_KIDS[ACTIVE_KID].departTime).split(":");
     const h = parseInt(hStr, 10);
     return `${h < 12 ? "오전" : "오후"} ${h === 0 ? 12 : (h > 12 ? h - 12 : h)}:${mStr}`;
   }
 
   // ── 요일별 출발 목표 ─────────────────────────────────────
   // 평일(월~금)은 departTime/destName, 토요일·일요일은 각각의 시간·목적지를 쓴니다.
-  const PLAN_WEEKDAY = { emoji: "🏫", timeKey: "departTime", destKey: "destName", fallbackTime: "08:50", fallbackDest: "학교" };
-  const PLAN_SATURDAY = { emoji: "🏊", timeKey: "departTimeSat", destKey: "destNameSat", fallbackTime: "10:40", fallbackDest: "수영장" };
-  const PLAN_SUNDAY = { emoji: "⛪", timeKey: "departTimeSun", destKey: "destNameSun", fallbackTime: "10:30", fallbackDest: "교회" };
+  const PLAN_WEEKDAY = { emoji: "🏫", timeKey: "departTime", destKey: "destName", fallbackTime: "09:05", fallbackDest: "장미유치원" };
+  const PLAN_SATURDAY = { emoji: "🏊", timeKey: "departTimeSat", destKey: "destNameSat", fallbackTime: "10:40", fallbackDest: "오션키즈" };
+  const PLAN_SUNDAY = { emoji: "⛪", timeKey: "departTimeSun", destKey: "destNameSun", fallbackTime: "10:30", fallbackDest: "하늘가족교회" };
 
   function planForDay(now) {
     const day = (now instanceof Date ? now : new Date()).getDay();
@@ -2213,7 +2267,7 @@
     const doneCount = [0, 1, 2, 3].filter((i) => isDone(activeKid, i)).length +
       (storyIdx0 >= 0 && isDone(activeKid, storyIdx0) ? 1 : 0);
     const badge = document.getElementById("remainText");
-    const [dh, dm] = (plan.time || "08:50").split(":").map(Number);
+    const [dh, dm] = (plan.time || PLAN_WEEKDAY.fallbackTime).split(":").map(Number);
     const depart = new Date(now);
     depart.setHours(dh, dm, 0, 0);
     const diff = Math.round((depart - now) / 60000);
@@ -2500,7 +2554,7 @@
   }
 
   // ── 최종 목표 선물(레고 72165) 진행률 ───────────────────
-  const GOAL_TARGET_DEFAULT = 36;
+  const GOAL_TARGET_DEFAULT = DEFAULT_KIDS[ACTIVE_KID].goalCount;
   function goalTarget() {
     const s = loadKidSettings(activeKid);
     const n = parseInt(s.goalCount, 10);
