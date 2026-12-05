@@ -1784,16 +1784,17 @@
       destNameSun: "교회",
       goalCount: 36,
       // 0~3 아침 준비 미션 · 4 아침 상식(아침 미션 5번째) · 5~8 저녁 미션
+      // 저녁은 샤워·양치 → 로션 → 한글 쓰기 → 책 읽기 순서입니다 (2026-12-06 사용자 요청).
       missions: [
-        { icon: "🪥", name: "세수/양치" },
+        { icon: "🪥", name: "세수•양치" },
         { icon: "👔", name: "옷" },
-        { icon: "💊", name: "유산균/비타민" },
+        { icon: "💊", name: "유산균•비타민" },
         { icon: "🍱", name: "스스로 아침식사" },
         { icon: "🎧", name: "아침 상식 듣기" },
-        { icon: "🧴", name: "로션+선크림 바르기" },
-        { icon: "📚", name: "책 읽기" },
-        { icon: "🛁", name: "스스로 샤워·양치" },
-        { icon: "✏️", name: "한글 쓰기" }
+        { icon: "🛁", name: "스스로 샤워•양치" },
+        { icon: "🧴", name: "로션 바르기" },
+        { icon: "✏️", name: "한글 쓰기" },
+        { icon: "📖", name: "책 읽기" }
       ]
     }
   ];
@@ -2062,6 +2063,48 @@
   }
   removeStarterStarOnce();
 
+  // ── 저녁 미션 순서 (2026-12-06) ───────────────────────────
+  // 사용자 요청으로 저녁 미션 순서가 '샤워·양치 → 로션 → 한글 쓰기 → 책 읽기'로 바뀌었습니다.
+  // 이미 기기에 저장된 설정(아이패드 localStorage·미니앱 저장값)도 한 번만 새 순서로 맞춰 줍니다.
+  const EVENING_ORDER_WORDS = ["샤워", "로션", "한글", "책"];
+  // 저녁 미션 4개를 새 순서로 늘어놓습니다. 네 가지 이름이 다 있을 때만, 없으면 null (부모가 다른 이름으로 바꾼 경우는 건드리지 않음).
+  function orderEveningByWord(list) {
+    if (!Array.isArray(list) || list.length !== EVENING_IDXS.length) return null;
+    const used = [];
+    const picked = [];
+    EVENING_ORDER_WORDS.forEach((w) => {
+      const i = list.findIndex((m, j) => used.indexOf(j) < 0 && m && String(m.name || "").indexOf(w) >= 0);
+      if (i < 0) return;
+      used.push(i);
+      picked.push(list[i]);
+    });
+    return picked.length === EVENING_IDXS.length ? picked : null;
+  }
+
+  function migrateEveningOrderOnce() {
+    const k = ACTIVE_KID;
+    const flag = `woobin_pika_k${k}_evening_order_v1`;
+    if (localStorage.getItem(flag) === "1") return;
+    localStorage.setItem(flag, "1");
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(`woobin_pika_k${k}_settings`) || "null"); } catch (e) { p = null; }
+    if (!p || !Array.isArray(p.missions) || p.missions.length !== MISSION_COUNT) return;
+    const start = EVENING_IDXS[0];
+    const ev = p.missions.slice(start);
+    const ordered = orderEveningByWord(ev);
+    if (!ordered) return;
+    const moved = ordered.map((m) => ev.indexOf(m)); // 새 자리 ← 예전 자리
+    if (moved.every((oldPos, j) => oldPos === j)) return; // 이미 새 순서
+    // 오늘 체크해 둔 표시도 항목을 따라 옮깁니다. 안 옮기면 체크가 다른 미션에 붙습니다.
+    const isToday = localStorage.getItem(`woobin_pika_k${k}_date`) === getTodayKey();
+    const doneNow = moved.map((oldPos) => isToday && localStorage.getItem(`woobin_pika_k${k}_m${start + oldPos}`) === "1");
+    EVENING_IDXS.forEach((idx) => localStorage.removeItem(`woobin_pika_k${k}_m${idx}`));
+    doneNow.forEach((d, j) => { if (d) localStorage.setItem(`woobin_pika_k${k}_m${start + j}`, "1"); });
+    p.missions = p.missions.slice(0, start).concat(ordered);
+    localStorage.setItem(`woobin_pika_k${k}_settings`, JSON.stringify(p));
+  }
+  migrateEveningOrderOnce();
+
   function loadKidSettings(k) {
     try {
       const raw = localStorage.getItem(`woobin_pika_k${k}_settings`);
@@ -2073,12 +2116,12 @@
           missions = missions.concat(def.slice(4));
         } else if (missions.length === 7) {
           // 예전 구조(기본 4 + 보너스 3, 5번이 아침 상식) → 새 구조로 옮깁니다
-          // [0..3 기본] [4 아침 상식] [5 로션] [6 책] + [7 샤워] [8 한글]
+          // 예전 저녁 [4 로션] [6 책] 에 기본 [샤워] [한글] 을 더해 새 순서로 정리합니다
+          const ev = orderEveningByWord([missions[4], missions[6], def[5], def[7]]) || [def[5], missions[4], def[7], missions[6]];
           missions = [
             missions[0], missions[1], missions[2], missions[3],
-            isStoryMission(missions[5]) ? missions[5] : def[4],
-            missions[4], missions[6], def[7], def[8]
-          ];
+            isStoryMission(missions[5]) ? missions[5] : def[4]
+          ].concat(ev);
         } else if (missions.length !== MISSION_COUNT) {
           missions = def;
         }
