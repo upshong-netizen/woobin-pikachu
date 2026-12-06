@@ -1870,10 +1870,12 @@
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   // 기기 시간대와 상관없이 한국 날짜(YYYY-MM-DD)를 구합니다
+  // 지금 시각(UTC 밀리초)에 9시간을 더해 '한국 시각'을 UTC 필드로 읽습니다.
+  // (기기 시간대(getTimezoneOffset)를 거치지 않아, 아이패드가 어느 시간대에 있든 같은 날짜가 나옵니다.
+  //  예전 식은 한국 시간 00:00~09:00 사이에 하루 전 날짜를 돌려줘, 아침에 어제 상식이 보였습니다)
   function seoulDateKey(now) {
     const d = now instanceof Date ? now : new Date();
-    const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-    const k = new Date(utc + 9 * 3600000);
+    const k = new Date(d.getTime() + 9 * 3600000);
     return `${k.getUTCFullYear()}-${pad2(k.getUTCMonth() + 1)}-${pad2(k.getUTCDate())}`;
   }
 
@@ -2256,6 +2258,8 @@
     const now = new Date();
     // 자정이 지나 날짜가 바뀌면 "매일 자동" 모드의 파트너도 함께 바뀝니다
     if (themeIsAuto() && themeDayKey !== seoulDateKey(now)) applyTheme(resolveTheme(now));
+    // 날짜가 바뀌었으면 오늘의 아침 상식도 새로 받아 둡니다 (어제 상식이 남지 않게)
+    refreshNewsIfDayChanged(true);
     const days = ["일", "월", "화", "수", "목", "금", "토"];
     document.getElementById("dateLabel").textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일`;
     document.getElementById("greetingText").textContent = `좋은 아침, ${s.name}!`;
@@ -4280,6 +4284,7 @@
   const speechOK = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
   let newsCache = null;
   let newsOffset = 0;
+  let newsDayKey = seoulDateKey();   // 지금 화면에 있는 상식이 '어느 날' 것인지
   let newsBusy = false;
   let speaking = false;
   let bgmPausedBySpeech = false;
@@ -4306,6 +4311,52 @@
     const ab = document.getElementById("newsAnswerBtn");
     if (ab) { ab.hidden = !d.answer; ab.textContent = "정답 보기 👀"; }
     document.getElementById("newsMetaLine").textContent = d.footer || "피카츄가 매일 아침 새로운 상식을 하나씩 가져와요 ⚡";
+  }
+
+  // 날짜가 바뀌었을 때 모달에 어제 제목/본문이 남지 않도록 안내 문구로 비웁니다
+  function showNewsLoading() {
+    const dateEl = document.getElementById("newsDateLabel");
+    if (dateEl) dateEl.textContent = "오늘";
+    const cat = document.getElementById("newsCat");
+    if (cat) cat.textContent = "🔬 상식";
+    const title = document.getElementById("newsTitle");
+    if (title) title.textContent = "오늘의 상식을 불러오고 있어요…";
+    const body = document.getElementById("newsBody");
+    if (body) body.innerHTML = "<p>잠깐만 기다려 줘요 ⚡</p>";
+    const quiz = document.getElementById("newsQuiz");
+    if (quiz) quiz.textContent = `${partnerEmoji()} ${partnerName()}의 한마디`;
+    const ans = document.getElementById("newsAnswer");
+    if (ans) { ans.textContent = ""; ans.hidden = true; }
+    const ab = document.getElementById("newsAnswerBtn");
+    if (ab) ab.hidden = true;
+    const meta = document.getElementById("newsMetaLine");
+    if (meta) meta.textContent = "피카츄가 매일 아침 새로운 상식을 하나씩 가져와요 ⚡";
+  }
+
+  // 날짜(한국 시간)가 바뀌었거나, offset 0 상식이 어제 것이면 오늘 것으로 다시 받습니다.
+  // 아이패드에서 앱을 켜 둔 채 밤을 넘겨도 어제 상식이 그대로 남지 않게 하는 부분입니다.
+  // preload=true 면 오늘 상식을 백그라운드에서 미리 받아 둡니다.
+  function refreshNewsIfDayChanged(preload) {
+    const today = seoulDateKey();
+    const staleCache = !!(newsCache && newsCache.date && newsOffset === 0 &&
+      String(newsCache.date).slice(0, 10) !== today);
+    const dayChanged = newsDayKey !== today;
+    if (!dayChanged && !staleCache) return false;
+    newsDayKey = today;
+    newsOffset = 0;
+    newsCache = null;
+    ttsDone = false;
+    try { ttsTotalParts = 0; } catch (e) {}
+    try { stopTts(); } catch (e) {}
+    try { updateSpeakBtn(); } catch (e) {}
+    showNewsLoading();
+    setNewsNote("🎧 끝까지 다 들으면 아침 상식 완료! 중간에 끄면 완료되지 않아요", false);
+    // 자정이 지나면 어제 체크/완료 표시도 오늘 것으로 되돌립니다
+    if (dayChanged) {
+      try { ensureDailyReset(activeKid); renderMissionsAndTrack(); } catch (e) {}
+    }
+    if (preload) { try { loadNews(0); } catch (e) {} }
+    return true;
   }
 
   // ── 이야기로 듣기 (아이패드 Safari 의 한국어 음성 읽기) ─────────────
@@ -4407,6 +4458,7 @@
     if (!m) return;
     m.classList.add("open");
     setNewsNote("🎧 끝까지 다 들으면 아침 상식 완료! 중간에 끄면 완료되지 않아요", false);
+    refreshNewsIfDayChanged(false);   // 어제 상식이면 그리지 않고 오늘 것을 계산합니다
     if (newsCache) renderNews(newsCache);
     loadNews(newsOffset);
     updateSpeakBtn();
@@ -4699,7 +4751,12 @@
   } else {
     fetchWeather(null).catch(() => locMessage("날씨는 잠시 후 다시 알려줄게요"));
   }
-  if (window.initialData && window.initialData.news) newsCache = window.initialData.news;
+  if (window.initialData && window.initialData.news) {
+    newsCache = window.initialData.news;
+    // 서버가 미리 만들어 둔 상식도 그 날짜를 기준으로 삼아, 어제 것이면 다시 받습니다
+    if (newsCache && newsCache.date) newsDayKey = String(newsCache.date).slice(0, 10);
+    refreshNewsIfDayChanged(false);
+  }
 
   // 지난번에 맞춰 둔 위치가 있으면, 권한을 다시 묻지 않고 그 좌표로 조용히 새로고침합니다
   const loc0 = savedLoc();
@@ -4713,6 +4770,8 @@
     if (document.visibilityState !== "visible") return;
     fetchWeather(savedLoc()).catch(() => {});
     renderClockAndHeader();
+    // 밤새 켜 둔 화면으로 돌아오면 오늘 상식을 미리 받아 둡니다
+    refreshNewsIfDayChanged(true);
   });
 
   // ── 앱을 벗어나면 BGM 도 함께 멈춥니다 ────────────────────────
