@@ -1438,7 +1438,7 @@
           <img data-art="goal_lego" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="레고 포켓몬 72165">
         </div>
         <div>
-          <div class="goal-count" id="goalCount">0 <span>/ 80종</span></div>
+          <div class="goal-count" id="goalCount">0 <span>/ 50종</span></div>
           <div class="goal-rail"><div class="goal-fill" id="goalFill"></div></div>
           <div class="goal-left" id="goalLeft">도감을 모으면 선물이 가까워져요</div>
           <div class="goal-dots" id="goalDots"></div>
@@ -1450,7 +1450,7 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div style="font-family:'Jua',sans-serif;font-size:18px" id="dexTitle">📖 내 카드 도감</div>
-        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 80종</div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted)" id="dexCount">0 / 103종</div>
       </div>
       <div class="poke-grid" id="dexGrid"></div>
     </section>
@@ -1547,7 +1547,7 @@
       <div class="show-fact"><b>831</b><span>피스</span></div>
       <div class="show-fact"><b>2</b><span>피겨 종류</span></div>
       <div class="show-fact"><b id="showPct">0%</b><span>목표 달성</span></div>
-      <div class="show-fact"><b id="showDex">0/80</b><span>도감</span></div>
+      <div class="show-fact"><b id="showDex">0/50</b><span>도감</span></div>
     </div>
 
     <div class="show-photo">
@@ -1623,7 +1623,7 @@
       <div class="field"><label>일요일 목적지</label><input type="text" id="setDestSun" maxlength="12" placeholder="하늘가족교회"></div>
     </div>
     <div class="field-note">요일에 따라 출발 목표가 바뀌어요 — 평일은 위 시간, 토요일·일요일은 각각의 시간을 씁니다.</div>
-    <div class="field"><label>최종 선물 목표 종수 (도감 몇 종을 모으면 선물인가요?)</label><input type="number" id="setGoalCount" min="1" max="99" step="1" inputmode="numeric" placeholder="80"></div>
+    <div class="field"><label>최종 선물 목표 종수 (도감 몇 종을 모으면 선물인가요?)</label><input type="number" id="setGoalCount" min="1" max="99" step="1" inputmode="numeric" placeholder="50"></div>
     <div class="field"><label>미션 9가지 (1~4 아침 · 5 아침 상식 · 6~9 저녁)</label><div id="missionInputs"></div></div>
     <div class="modal-actions">
       <button class="btn-danger" id="resetTodayBtn" type="button">오늘 미션 초기화</button>
@@ -1830,7 +1830,7 @@
       departTimeSun: "10:30",
       destNameSat: "오션키즈",
       destNameSun: "하늘가족교회",
-      goalCount: 80,
+      goalCount: 50,
       // 0~3 아침 준비 미션 · 4 아침 상식(아침 미션 5번째) · 5~8 저녁 미션
       // 저녁은 샤워·양치 → 로션 → 한글 쓰기 → 책 읽기 순서입니다 (2026-12-06 사용자 요청).
       missions: [
@@ -2120,7 +2120,7 @@
   // 부모가 설정 화면에서 직접 바꾼 값은 그대로 두고,
   // 예전 기본값이 저장된 기기(GitHub Pages 아이패드 등)도 한 번에 새 값으로 따라옵니다.
   // 미션은 step.missions 에 적은 '이전 기본 미션'과 똑같을 때만 새 기본 미션으로 바꿉니다.
-  const SETTINGS_DEFAULTS_VERSION = 2;
+  const SETTINGS_DEFAULTS_VERSION = 3;
   const SETTINGS_DEFAULT_STEPS = [
     {
       version: 2, // 2026-12-06: 장미유치원 · 오션키즈 · 하늘가족교회 · 도감 80종
@@ -2130,6 +2130,12 @@
         destNameSat: "수영장",
         destNameSun: "교회",
         goalCount: 36
+      }
+    },
+    {
+      version: 3, // 2026-12-06: 최종 선물 목표 종수 80종 → 50종 (중복 카드로도 모이도록)
+      fields: {
+        goalCount: 80
       }
     }
   ];
