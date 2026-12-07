@@ -506,6 +506,11 @@
 
   .ph-wordnum { font-size: 11.5px; font-weight: 800; color: #8A5A00; background: #FFF3C4; border-radius: 999px; padding: 2px 10px; }
   .ph-wordcard { margin: 8px 0 2px; }
+  .ph-wordletter {
+    display: inline-block; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 20px;
+    color: #B45309; background: #FFF3C4; border-radius: 10px; padding: 2px 12px; margin-bottom: 4px;
+  }
+  .ph-wordletter[hidden] { display: none; }
   .ph-wordemoji { font-size: 54px; line-height: 1.1; }
   .ph-word { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 52px; line-height: 1.1; color: #1D5F9E; letter-spacing: 1px; }
   .ph-wordko { font-size: 14px; font-weight: 800; color: var(--muted); margin-top: 2px; }
@@ -1857,6 +1862,7 @@
       <div class="ph-panel" id="phStep2" hidden>
         <div class="ph-wordnum" id="phWordNum">1 / 5</div>
         <div class="ph-wordcard">
+          <div class="ph-wordletter" id="phWordLetter" hidden></div>
           <div class="ph-wordemoji" id="phWordEmoji">🐱</div>
           <div class="ph-word" id="phWord">cat</div>
           <div class="ph-wordko" id="phWordKo">고양이</div>
@@ -6035,7 +6041,7 @@
       const tile = document.getElementById("phTile");
       tile.textContent = d.tile;
       tile.className = "ph-tile" + (String(d.tile).length > 3 ? " small" : "");
-      document.getElementById("phSoundHint").textContent = "‘" + d.hint + "’ 소리";
+      document.getElementById("phSoundHint").textContent = d.kind === "letter" ? "알파벳 음가" : "‘" + d.hint + "’ 소리";
       const ex = document.getElementById("phExamples");
       ex.innerHTML = "";
       (d.snd.ex || []).forEach(function (o) {
@@ -6066,6 +6072,11 @@
     const d = phCurDay();
     const w = d.words[phWordAt] || d.words[0];
     document.getElementById("phWordNum").textContent = (phWordAt + 1) + " / " + d.words.length;
+    const letterEl = document.getElementById("phWordLetter");
+    if (letterEl) {
+      letterEl.hidden = !w.l;
+      letterEl.textContent = w.l ? w.l : "";
+    }
     document.getElementById("phWordEmoji").textContent = w.e || "🔤";
     document.getElementById("phWord").textContent = w.w;
     document.getElementById("phWordKo").textContent = w.ko || "";
