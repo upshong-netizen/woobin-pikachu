@@ -409,6 +409,169 @@
     animation: ringOut 0.65s ease-out forwards;
   }
 
+  /* ── 🔤 하루 10분 파닉스 ─────────────────────────────── */
+  .phonics-hero {
+    position: relative;
+    display: flex; align-items: center; gap: 13px;
+    width: 100%;
+    text-align: left;
+    font-family: inherit; color: var(--ink);
+    border: 3px solid #B9D8FF;
+    border-radius: 26px;
+    padding: 15px 16px;
+    background: linear-gradient(135deg, #F2F8FF 0%, #E4F1FF 52%, #FFF8D9 100%);
+    box-shadow: 0 10px 24px rgba(56, 132, 214, 0.14);
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+    transition: transform 0.14s ease, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .phonics-hero:active { transform: scale(0.975); }
+  .phonics-hero .ph-icon {
+    flex: 0 0 auto;
+    width: 62px; height: 62px; border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; line-height: 1;
+    background: #FFFFFF;
+    border: 2px solid #B9D8FF;
+    box-shadow: inset 0 -3px 0 rgba(56, 132, 214, 0.12);
+  }
+  .phonics-hero .ph-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .phonics-hero .ph-kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: -0.1px;
+    color: #1D5F9E; background: #DCEBFF; border-radius: 999px; padding: 2px 9px;
+  }
+  .phonics-hero .ph-title {
+    display: block; font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 23px; line-height: 1.22; margin: 5px 0 2px;
+  }
+  .phonics-hero .ph-sub { display: block; font-size: 12.5px; color: #5C7390; line-height: 1.4; }
+  .phonics-hero .ph-go {
+    flex: 0 0 auto;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #3E8FE0; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px; font-weight: 900; padding-left: 3px;
+    box-shadow: 0 6px 14px rgba(62, 143, 224, 0.35);
+  }
+  .phonics-hero.done {
+    background: #EAF9EE; border-color: #8FD9A5;
+    box-shadow: 0 4px 12px rgba(47, 163, 92, 0.12);
+  }
+  .phonics-hero.done .ph-icon { border-color: #8FD9A5; box-shadow: inset 0 -3px 0 rgba(47, 163, 92, 0.12); }
+  .phonics-hero.done .ph-kicker { background: #D6F2DF; color: #1F7A3E; }
+  .phonics-hero.done .ph-sub { color: #4E7A5D; }
+  .phonics-hero.done .ph-go { background: #16B36B; box-shadow: 0 6px 14px rgba(22, 179, 107, 0.3); padding-left: 0; }
+
+  .phonics-modal { max-width: 470px; }
+  .ph-top {
+    display: flex; align-items: center; gap: 8px;
+    background: #F3F8FF; border: 1.5px solid #DCEBFF; border-radius: 16px; padding: 7px 9px;
+  }
+  .ph-daynav {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid #B9D8FF; background: #FFFFFF;
+    font-size: 20px; font-weight: 900; line-height: 1; color: #1D5F9E; cursor: pointer;
+  }
+  .ph-daynav:active { background: #E4F1FF; }
+  .ph-daynav:disabled { opacity: 0.35; }
+  .ph-daylabel { flex: 1 1 auto; min-width: 0; text-align: center; }
+  .ph-daynum { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; color: #1D5F9E; }
+  .ph-daytheme { font-size: 11.5px; font-weight: 800; color: #5C7390; margin-top: 1px; }
+  .ph-steps { display: flex; gap: 5px; margin: 10px 0 12px; }
+  .ph-step {
+    flex: 1 1 0; min-width: 0; text-align: center;
+    font-size: 10.5px; font-weight: 800; color: #9AA9BC;
+    background: #F4F6FA; border-radius: 10px; padding: 5px 2px;
+  }
+  .ph-step.done { background: #E4F7EA; color: #1F7A3E; }
+  .ph-step.on { background: #FFF3C4; color: #8A5A00; box-shadow: inset 0 -2px 0 #F2D04E; }
+
+  .ph-stage { min-height: 236px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ph-panel { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ph-tile-wrap {
+    width: 148px; height: 148px; border-radius: 34px;
+    background: linear-gradient(160deg, #FFFDF0, #E9F3FF);
+    border: 3px solid #B9D8FF;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 -6px 0 rgba(56, 132, 214, 0.08);
+  }
+  .ph-tile { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 84px; line-height: 1; color: #1D5F9E; }
+  .ph-tile.small { font-size: 30px; letter-spacing: 2px; }
+  .ph-soundhint {
+    margin-top: 10px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; color: #B45309;
+    background: #FFF3C4; border-radius: 999px; padding: 4px 14px;
+  }
+  .ph-examples { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .ph-ex { font-size: 14px; font-weight: 800; color: #3B2E22; background: #FFFFFF; border: 1.5px solid #EFE7D4; border-radius: 999px; padding: 4px 11px; }
+
+  .ph-wordnum { font-size: 11.5px; font-weight: 800; color: #8A5A00; background: #FFF3C4; border-radius: 999px; padding: 2px 10px; }
+  .ph-wordcard { margin: 8px 0 2px; }
+  .ph-wordemoji { font-size: 54px; line-height: 1.1; }
+  .ph-word { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 52px; line-height: 1.1; color: #1D5F9E; letter-spacing: 1px; }
+  .ph-wordko { font-size: 14px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+  .ph-count {
+    margin-top: 8px; min-height: 34px;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 30px; color: #E85E97;
+  }
+  .ph-count.pulse { animation: phPulse 0.85s ease-out; }
+  @keyframes phPulse { 0% { transform: scale(1.5); opacity: 0.2; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .ph-followtip { font-size: 12.5px; font-weight: 700; color: #8A5A6E; }
+
+  .ph-quizlead { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; color: #1D5F9E; }
+  .ph-quizopts { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 12px; }
+  .ph-opt {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 24px; letter-spacing: 0.5px;
+    color: #1D5F9E; background: #FFFFFF; border: 2.5px solid #B9D8FF; border-radius: 16px;
+    padding: 11px 10px; cursor: pointer; box-shadow: 0 3px 0 #D6E6FA;
+  }
+  .ph-opt:active { transform: translateY(2px); box-shadow: 0 1px 0 #D6E6FA; }
+  .ph-opt.right { background: #E4F7EA; border-color: #4CC36C; color: #1F7A3E; box-shadow: 0 3px 0 #9BE0B2; }
+  .ph-opt.wrong { background: #FFEDED; border-color: #FF9F9F; color: #C93B2B; animation: phShake 0.34s ease; }
+  @keyframes phShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .ph-quizfb { margin-top: 10px; min-height: 22px; font-size: 13.5px; font-weight: 800; color: #8A5A00; }
+
+  .ph-reviewtitle { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 17px; color: #1D5F9E; margin-bottom: 8px; }
+  .ph-reviewgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; max-height: 210px; overflow-y: auto; }
+  .ph-rev {
+    font-size: 15px; font-weight: 800; color: #3B2E22; background: #FFFFFF;
+    border: 1.5px solid #EFE7D4; border-radius: 13px; padding: 9px 8px; cursor: pointer;
+  }
+  .ph-rev:active { background: #FFF8E0; }
+  .ph-stampbox {
+    margin-top: 12px; width: 100%;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; color: #B81D5B;
+    background: linear-gradient(135deg, #FFF0F7, #FFF7D6);
+    border: 2.5px dashed #F7B6D2; border-radius: 16px; padding: 10px 8px;
+    animation: cardPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ph-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .ph-btn {
+    font-family: inherit; font-weight: 800; border-radius: 14px; cursor: pointer;
+    font-size: 14px; padding: 12px 10px;
+  }
+  .ph-btn.ghost {
+    flex: 0 0 auto; background: #FFFFFF; color: #1D5F9E;
+    border: 2px solid #B9D8FF; box-shadow: 0 3px 0 #DCEBFF;
+  }
+  .ph-btn.ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #DCEBFF; }
+  .ph-btn.main {
+    flex: 1 1 auto; color: #06301B; border: 1.5px solid #0E9E5F;
+    background: linear-gradient(160deg, #6EE7A9, #16B36B); box-shadow: 0 3px 0 #0B7F4C;
+  }
+  .ph-btn.main:active { transform: translateY(2px); box-shadow: 0 1px 0 #0B7F4C; }
+  .ph-btn:disabled { opacity: 0.5; }
+  .ph-note { margin-top: 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
+
+  @media (max-width: 400px) {
+    .phonics-hero { padding: 13px 14px; gap: 11px; }
+    .phonics-hero .ph-icon { width: 54px; height: 54px; font-size: 27px; border-radius: 18px; }
+    .phonics-hero .ph-title { font-size: 21px; }
+    .phonics-hero .ph-go { width: 50px; height: 50px; font-size: 21px; }
+    .ph-tile-wrap { width: 128px; height: 128px; }
+    .ph-tile { font-size: 72px; }
+    .ph-word { font-size: 44px; }
+  }
+
   /* ── 맨 아래 부모 설정 버튼 ───────────────────────────── */
   .page-foot {
     margin-top: 20px;
@@ -1308,6 +1471,7 @@
 <div id="burstLayer" aria-hidden="true"></div>
 <audio id="bgmAudio" loop preload="auto" ></audio>
 <audio id="ttsAudio" preload="none"></audio>
+<audio id="phonicsAudio" preload="auto"></audio>
 
 <div class="evo-overlay" id="evoOverlay" aria-live="polite">
   <div class="evo-card" id="evoCard"></div>
@@ -1432,6 +1596,18 @@
       </span>
       <span class="nh-go" id="newsHeroGo" aria-hidden="true">▶</span>
     </button>
+
+    <!-- 하루 10분 파닉스 — 오늘의 코스로 들어가는 카드 -->
+    <button class="phonics-hero" id="phonicsHeroBtn" type="button" aria-label="하루 10분 파닉스 열기">
+      <span class="ph-icon" id="phonicsHeroIcon" aria-hidden="true">🔤</span>
+      <span class="ph-body">
+        <span class="ph-kicker" id="phonicsHeroKicker">🔤 파닉스 · 하루 10분</span>
+        <span class="ph-title" id="phonicsHeroTitle">하루 10분 파닉스</span>
+        <span class="ph-sub" id="phonicsHeroSub">Day 1 · 짧은 a · -at</span>
+      </span>
+      <span class="ph-go" id="phonicsHeroGo" aria-hidden="true">▶</span>
+    </button>
+
     <section class="missions-grid" id="missionsGrid"></section>
 
     <div class="missions-head" style="margin-top:4px">
@@ -1650,6 +1826,62 @@
     </div>
     <div class="news-done-note" id="newsDoneNote">🎧 끝까지 다 들으면 아침 상식 완료! 중간에 끄면 완료되지 않아요</div>
     <div class="news-meta-line" id="newsMetaLine">피카츄가 매일 아침 새로운 상식 두 가지를 가져와요 ⚡</div>
+  </div>
+</div>
+
+<!-- 🔤 하루 10분 파닉스 Modal -->
+<div class="modal-backdrop" id="phonicsModal" role="dialog" aria-modal="true">
+  <div class="modal phonics-modal">
+    <h2>
+      <span>🔤 하루 10분 파닉스</span>
+      <button class="refresh-mini" id="closePhonics" type="button">닫기 ✕</button>
+    </h2>
+    <div class="ph-top">
+      <button class="ph-daynav" id="phPrevDay" type="button" aria-label="어제 코스">‹</button>
+      <div class="ph-daylabel">
+        <div class="ph-daynum" id="phDayNum">Day 1</div>
+        <div class="ph-daytheme" id="phDayTheme">짧은 a · -at</div>
+      </div>
+      <button class="ph-daynav" id="phNextDay" type="button" aria-label="다음 코스">›</button>
+    </div>
+    <div class="ph-steps" id="phSteps"></div>
+
+    <div class="ph-stage">
+      <div class="ph-panel" id="phStep1">
+        <div class="ph-tile-wrap"><div class="ph-tile" id="phTile">a</div></div>
+        <div class="ph-soundhint" id="phSoundHint">‘애’ 소리</div>
+        <div class="ph-examples" id="phExamples"></div>
+      </div>
+
+      <div class="ph-panel" id="phStep2" hidden>
+        <div class="ph-wordnum" id="phWordNum">1 / 5</div>
+        <div class="ph-wordcard">
+          <div class="ph-wordemoji" id="phWordEmoji">🐱</div>
+          <div class="ph-word" id="phWord">cat</div>
+          <div class="ph-wordko" id="phWordKo">고양이</div>
+        </div>
+        <div class="ph-count" id="phCount"></div>
+        <div class="ph-followtip" id="phFollowTip">잘 듣고, 따라 읽어 보세요!</div>
+      </div>
+
+      <div class="ph-panel" id="phStep3" hidden>
+        <div class="ph-quizlead" id="phQuizLead">🔊 잘 듣고 골라 봐요!</div>
+        <div class="ph-quizopts" id="phQuizOpts"></div>
+        <div class="ph-quizfb" id="phQuizFb"></div>
+      </div>
+
+      <div class="ph-panel" id="phStep4" hidden>
+        <div class="ph-reviewtitle" id="phReviewTitle">오늘 배운 단어 — 눌러서 다시 들어요</div>
+        <div class="ph-reviewgrid" id="phReviewGrid"></div>
+        <div class="ph-stampbox" id="phStampBox" hidden></div>
+      </div>
+    </div>
+
+    <div class="ph-actions">
+      <button class="ph-btn ghost" id="phPlayBtn" type="button">🔊 다시 듣기</button>
+      <button class="ph-btn main" id="phNextBtn" type="button">다음 ▶</button>
+    </div>
+    <div class="ph-note" id="phNote">하루 10분 · 소리 내어 따라 읽으면 더 잘 기억나요</div>
   </div>
 </div>
 
@@ -4988,6 +5220,1057 @@
 
   /* 이 보드는 이 기기에만 저장합니다 (실시간 연동 없음) */
   function syncTouch() {}
+
+  // ── 🔤 하루 10분 파닉스 ───────────────────────────────────────
+  // ① 음가 배우기 → ② 단어 다섯 개 천천히 따라 읽기 → ③ 듣고 단어 고르기 → ④ 복습
+  // 소리는 미리 녹음한 원어민 mp3 를 먼저 틀고, 안 되면 미니앱 백엔드 →
+  // GitHub Pages → 기기 음성(speechSynthesis, en-US/ko-KR) 순서로 넘어갑니다.
+  // 별·미션 규칙은 건드리지 않습니다 (파닉스는 자기 자리에서 도장만 찍어요).
+  const PHONICS = /*__PHONICS_JSON__*/[
+    {
+      "n": 1,
+      "theme": "짧은 a · -at",
+      "tile": "a",
+      "hint": "애",
+      "kind": "family",
+      "i": {
+        "ko": "우빈아! 오늘은 짧은 모음 ‘애’ 소리를 배워 볼 거예요. 가운데 소리가 ‘애’인 단어 다섯 개를 천천히 읽어 볼 거예요. 준비됐으면 시작해 볼까요?"
+      },
+      "snd": {
+        "en": "A. A. Apple. Ant.",
+        "ex": [
+          {
+            "w": "apple",
+            "e": "🍎"
+          },
+          {
+            "w": "ant",
+            "e": "🐜"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "cat",
+          "ko": "고양이",
+          "e": "🐱"
+        },
+        {
+          "w": "bat",
+          "ko": "박쥐",
+          "e": "🦇"
+        },
+        {
+          "w": "hat",
+          "ko": "모자",
+          "e": "🎩"
+        },
+        {
+          "w": "mat",
+          "ko": "매트",
+          "e": "🟫"
+        },
+        {
+          "w": "rat",
+          "ko": "쥐",
+          "e": "🐭"
+        }
+      ],
+      "rv": {
+        "ko": "오늘 배운 단어예요. 하나씩 잘 듣고 따라 읽어 볼까요?"
+      }
+    },
+    {
+      "n": 2,
+      "theme": "짧은 e · -en/-et",
+      "tile": "e",
+      "hint": "에",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 짧은 모음 ‘에’ 소리를 배워 볼 거예요. 가운데 소리가 ‘에’인 단어 다섯 개를 읽어 볼까요?"
+      },
+      "snd": {
+        "en": "E. E. Egg. Elephant.",
+        "ex": [
+          {
+            "w": "egg",
+            "e": "🥚"
+          },
+          {
+            "w": "elephant",
+            "e": "🐘"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "pen",
+          "ko": "펜",
+          "e": "🖊️"
+        },
+        {
+          "w": "hen",
+          "ko": "암탉",
+          "e": "🐔"
+        },
+        {
+          "w": "ten",
+          "ko": "열",
+          "e": "🔟"
+        },
+        {
+          "w": "net",
+          "ko": "그물",
+          "e": "🥅"
+        },
+        {
+          "w": "pet",
+          "ko": "애완동물",
+          "e": "🐶"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 오늘 배운 단어를 다시 한 번 들어 볼까요?"
+      }
+    },
+    {
+      "n": 3,
+      "theme": "짧은 i · -ig/-in",
+      "tile": "i",
+      "hint": "이",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 짧은 모음 ‘이’ 소리를 배워 볼 거예요. 가운데 소리가 ‘이’인 단어 다섯 개를 읽어 볼까요?"
+      },
+      "snd": {
+        "en": "I. I. Ink. Insect.",
+        "ex": [
+          {
+            "w": "ink",
+            "e": "🖋️"
+          },
+          {
+            "w": "insect",
+            "e": "🐞"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "pig",
+          "ko": "돼지",
+          "e": "🐷"
+        },
+        {
+          "w": "big",
+          "ko": "큰",
+          "e": "🐘"
+        },
+        {
+          "w": "dig",
+          "ko": "파다",
+          "e": "⛏️"
+        },
+        {
+          "w": "pin",
+          "ko": "핀",
+          "e": "📌"
+        },
+        {
+          "w": "win",
+          "ko": "이기다",
+          "e": "🏆"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 하나씩 눌러서 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 4,
+      "theme": "짧은 o · -og/-ot",
+      "tile": "o",
+      "hint": "아",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 짧은 모음 ‘아’ 소리를 배워 볼 거예요. 가운데 소리가 ‘아’인 단어 다섯 개를 읽어 볼까요?"
+      },
+      "snd": {
+        "en": "O. O. Ox. Octopus.",
+        "ex": [
+          {
+            "w": "ox",
+            "e": "🐂"
+          },
+          {
+            "w": "octopus",
+            "e": "🐙"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "dog",
+          "ko": "강아지",
+          "e": "🐶"
+        },
+        {
+          "w": "log",
+          "ko": "통나무",
+          "e": "🪵"
+        },
+        {
+          "w": "frog",
+          "ko": "개구리",
+          "e": "🐸"
+        },
+        {
+          "w": "hot",
+          "ko": "더운",
+          "e": "🔥"
+        },
+        {
+          "w": "pot",
+          "ko": "냄비",
+          "e": "🍲"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 오늘 배운 단어를 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 5,
+      "theme": "짧은 u · -ug/-un",
+      "tile": "u",
+      "hint": "어",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 짧은 모음 ‘어’ 소리를 배워 볼 거예요. 가운데 소리가 ‘어’인 단어 다섯 개를 읽어 볼까요?"
+      },
+      "snd": {
+        "en": "U. U. Up. Umbrella.",
+        "ex": [
+          {
+            "w": "up",
+            "e": "⬆️"
+          },
+          {
+            "w": "umbrella",
+            "e": "☂️"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "bug",
+          "ko": "벌레",
+          "e": "🐛"
+        },
+        {
+          "w": "hug",
+          "ko": "안아 주기",
+          "e": "🤗"
+        },
+        {
+          "w": "mug",
+          "ko": "컵",
+          "e": "☕"
+        },
+        {
+          "w": "sun",
+          "ko": "해",
+          "e": "☀️"
+        },
+        {
+          "w": "run",
+          "ko": "달리기",
+          "e": "🏃"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 하나씩 눌러서 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 6,
+      "theme": "알파벳 A~M",
+      "tile": "A–M",
+      "hint": "에이부터 엠",
+      "kind": "letter",
+      "i": {
+        "ko": "오늘은 알파벳 앞부분, 에이부터 엠까지 배워 볼 거예요. 글자마다 첫소리 단어도 하나씩 들어 봐요."
+      },
+      "snd": {
+        "en": "A. B. C. D. E. F. G. H. I. J. K. L. M.",
+        "ex": []
+      },
+      "words": [
+        {
+          "l": "A",
+          "w": "apple",
+          "ko": "사과",
+          "e": "🍎"
+        },
+        {
+          "l": "B",
+          "w": "ball",
+          "ko": "공",
+          "e": "⚽"
+        },
+        {
+          "l": "C",
+          "w": "cat",
+          "ko": "고양이",
+          "e": "🐱"
+        },
+        {
+          "l": "D",
+          "w": "dog",
+          "ko": "강아지",
+          "e": "🐶"
+        },
+        {
+          "l": "E",
+          "w": "egg",
+          "ko": "달걀",
+          "e": "🥚"
+        },
+        {
+          "l": "F",
+          "w": "fish",
+          "ko": "물고기",
+          "e": "🐟"
+        },
+        {
+          "l": "G",
+          "w": "goat",
+          "ko": "염소",
+          "e": "🐐"
+        },
+        {
+          "l": "H",
+          "w": "hat",
+          "ko": "모자",
+          "e": "🎩"
+        },
+        {
+          "l": "I",
+          "w": "insect",
+          "ko": "곤충",
+          "e": "🐞"
+        },
+        {
+          "l": "J",
+          "w": "jam",
+          "ko": "잼",
+          "e": "🍓"
+        },
+        {
+          "l": "K",
+          "w": "kite",
+          "ko": "연",
+          "e": "🪁"
+        },
+        {
+          "l": "L",
+          "w": "lion",
+          "ko": "사자",
+          "e": "🦁"
+        },
+        {
+          "l": "M",
+          "w": "moon",
+          "ko": "달",
+          "e": "🌙"
+        }
+      ],
+      "rv": {
+        "ko": "열세 글자, 다 들어 봤어요. 하나씩 눌러서 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 7,
+      "theme": "알파벳 N~Z",
+      "tile": "N–Z",
+      "hint": "엔부터 지",
+      "kind": "letter",
+      "i": {
+        "ko": "오늘은 알파벳 뒷부분, 엔부터 지까지 배워 볼 거예요. 글자마다 첫소리 단어도 하나씩 들어 봐요."
+      },
+      "snd": {
+        "en": "N. O. P. Q. R. S. T. U. V. W. X. Y. Z.",
+        "ex": []
+      },
+      "words": [
+        {
+          "l": "N",
+          "w": "nose",
+          "ko": "코",
+          "e": "👃"
+        },
+        {
+          "l": "O",
+          "w": "octopus",
+          "ko": "문어",
+          "e": "🐙"
+        },
+        {
+          "l": "P",
+          "w": "pig",
+          "ko": "돼지",
+          "e": "🐷"
+        },
+        {
+          "l": "Q",
+          "w": "queen",
+          "ko": "여왕",
+          "e": "👑"
+        },
+        {
+          "l": "R",
+          "w": "rabbit",
+          "ko": "토끼",
+          "e": "🐰"
+        },
+        {
+          "l": "S",
+          "w": "sun",
+          "ko": "해",
+          "e": "☀️"
+        },
+        {
+          "l": "T",
+          "w": "tiger",
+          "ko": "호랑이",
+          "e": "🐯"
+        },
+        {
+          "l": "U",
+          "w": "umbrella",
+          "ko": "우산",
+          "e": "☂️"
+        },
+        {
+          "l": "V",
+          "w": "van",
+          "ko": "밴",
+          "e": "🚐"
+        },
+        {
+          "l": "W",
+          "w": "water",
+          "ko": "물",
+          "e": "💧"
+        },
+        {
+          "l": "X",
+          "w": "box",
+          "ko": "상자",
+          "e": "📦"
+        },
+        {
+          "l": "Y",
+          "w": "yellow",
+          "ko": "노랑",
+          "e": "💛"
+        },
+        {
+          "l": "Z",
+          "w": "zebra",
+          "ko": "얼룩말",
+          "e": "🦓"
+        }
+      ],
+      "rv": {
+        "ko": "열세 글자, 다 들어 봤어요. 하나씩 눌러서 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 8,
+      "theme": "짧은 a · -an/-ap",
+      "tile": "a",
+      "hint": "애",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 ‘애’ 소리에 글자를 붙여서, 앤과 앱 소리를 배워 볼 거예요."
+      },
+      "snd": {
+        "en": "A. N. An. A. P. Ap.",
+        "ex": [
+          {
+            "w": "man",
+            "e": "👨"
+          },
+          {
+            "w": "map",
+            "e": "🗺️"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "man",
+          "ko": "남자",
+          "e": "👨"
+        },
+        {
+          "w": "pan",
+          "ko": "프라이팬",
+          "e": "🍳"
+        },
+        {
+          "w": "can",
+          "ko": "깡통",
+          "e": "🥫"
+        },
+        {
+          "w": "cap",
+          "ko": "모자",
+          "e": "🧢"
+        },
+        {
+          "w": "map",
+          "ko": "지도",
+          "e": "🗺️"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 하나씩 눌러서 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 9,
+      "theme": "짧은 o · -op/-ox",
+      "tile": "o",
+      "hint": "아",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 ‘아’ 소리에 글자를 붙여서, 옵과 옥스 소리를 배워 볼 거예요."
+      },
+      "snd": {
+        "en": "O. P. Op. O. X. Ox.",
+        "ex": [
+          {
+            "w": "mop",
+            "e": "🧹"
+          },
+          {
+            "w": "fox",
+            "e": "🦊"
+          }
+        ]
+      },
+      "words": [
+        {
+          "w": "mop",
+          "ko": "대걸레",
+          "e": "🧹"
+        },
+        {
+          "w": "top",
+          "ko": "꼭대기",
+          "e": "🔝"
+        },
+        {
+          "w": "hop",
+          "ko": "깡충깡충",
+          "e": "🐇"
+        },
+        {
+          "w": "box",
+          "ko": "상자",
+          "e": "📦"
+        },
+        {
+          "w": "fox",
+          "ko": "여우",
+          "e": "🦊"
+        }
+      ],
+      "rv": {
+        "ko": "다섯 단어, 다 읽었어요. 오늘 배운 단어를 다시 들어 볼까요?"
+      }
+    },
+    {
+      "n": 10,
+      "theme": "모음 총복습",
+      "tile": "a e i o u",
+      "hint": "애 · 에 · 이 · 아 · 어",
+      "kind": "family",
+      "i": {
+        "ko": "오늘은 지난 시간에 배운 다섯 가지 짧은 모음을 모두 모아서 복습해 볼 거예요. 다섯 단어를 다시 읽고, 퀴즈도 풀어 봐요."
+      },
+      "snd": {
+        "en": "A. E. I. O. U.",
+        "ex": []
+      },
+      "words": [
+        {
+          "w": "cat",
+          "ko": "고양이",
+          "e": "🐱"
+        },
+        {
+          "w": "pen",
+          "ko": "펜",
+          "e": "🖊️"
+        },
+        {
+          "w": "pig",
+          "ko": "돼지",
+          "e": "🐷"
+        },
+        {
+          "w": "dog",
+          "ko": "강아지",
+          "e": "🐶"
+        },
+        {
+          "w": "sun",
+          "ko": "해",
+          "e": "☀️"
+        }
+      ],
+      "rv": {
+        "ko": "오늘 배운 다섯 단어예요. 하나씩 다시 읽어 볼까요?"
+      }
+    }
+  ];
+
+  const PHONICS_VOICE = {
+    follow: { id: "s-follow", lang: "ko", text: "따라 읽어 볼까요? 크게, 또박또박!" },
+    quiz: { id: "s-quiz", lang: "ko", text: "이제 퀴즈예요. 들려주는 단어를 잘 듣고, 똑같은 단어를 골라 보세요." },
+    great: { id: "s-great", lang: "ko", text: "정답이에요! 아주 잘했어요!" },
+    retry: { id: "s-retry", lang: "ko", text: "음, 다시 한 번 들어 볼까요?" },
+    done: { id: "s-done", lang: "ko", text: "와! 오늘의 파닉스 십 분을 모두 끝냈어요! 우빈이 정말 멋져요. 도장, 쾅!" }
+  };
+
+  const PHONICS_REMOTE = "https://upshong-netizen.github.io/woobin-pikachu/audio/phonics/";
+  // 단독 HTML·GitHub Pages 는 폴더의 mp3 → Pages 주소, 미니앱은 백엔드가 내려 줍니다.
+  // (build.py / make_standalone.py 가 이 함수를 각자 환경에 맞게 바꿔 끼웁니다)
+  function phSrcs(name) {
+    return [
+      "audio/phonics/" + name + ".mp3",
+      PHONICS_REMOTE + name + ".mp3"
+    ];
+  }
+
+  const phModal = document.getElementById("phonicsModal");
+  const phAudio = document.getElementById("phonicsAudio");
+  const phHero = document.getElementById("phonicsHeroBtn");
+  let phDayN = 1, phStep = 0, phWordAt = 0, phQuizAt = 0, phFinished = false, phLock = false;
+  let phList = [], phCur = null, phTryAt = 0, phOn = false, phGuard = 0, phOnDone = null;
+
+  function phPad(n) { return (n < 10 ? "0" : "") + n; }
+  function phCap(s) { s = String(s || ""); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  // 오늘의 코스 — 날짜가 바뀌면 다음 Day 로 넘어갑니다
+  function phTodayNo() {
+    const n = PHONICS.length || 1;
+    const ms = Date.parse(getTodayKey() + "T00:00:00Z");
+    if (!isFinite(ms)) return 1;
+    return ((Math.floor(ms / 86400000) % n) + n) % n + 1;
+  }
+  function phDayData(n) {
+    for (let i = 0; i < PHONICS.length; i++) if (PHONICS[i].n === n) return PHONICS[i];
+    return PHONICS[0];
+  }
+  function phCurDay() { return phDayData(phDayN); }
+
+  // 녹음 파일 이름과 대본 (make_phonics_audio.py 와 같은 규칙)
+  function phVoiceClip(v) { return { name: v.id, text: v.text, lang: v.lang }; }
+  function phDayClip(d, kind) {
+    if (kind === "i") return { name: "d" + phPad(d.n) + "-i", text: d.i.ko, lang: "ko" };
+    if (kind === "snd") return { name: "d" + phPad(d.n) + "-snd", text: d.snd.en, lang: "en" };
+    return { name: "d" + phPad(d.n) + "-rv", text: d.rv.ko, lang: "ko" };
+  }
+  function phWordText(d, w) {
+    if (d.kind === "letter") return String(w.l || "").toUpperCase() + ". " + phCap(w.w) + ".";
+    return phCap(w.w) + ". " + String(w.w).toUpperCase().split("").join(", ") + ". " + phCap(w.w) + ".";
+  }
+  function phWordClip(d, i) {
+    const w = d.words[i];
+    return { name: "d" + phPad(d.n) + "-w" + (i + 1), text: phWordText(d, w), lang: "en" };
+  }
+
+  // ── 소리 재생 (mp3 → 백엔드 → Pages → 기기 음성) ──
+  function phHalt() {
+    phGuard++;
+    phList = []; phCur = null; phOnDone = null;
+    try { if (phAudio) { phAudio.pause(); phAudio.removeAttribute("src"); } } catch (e) {}
+    if (speechOK) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  function phPlay(clips, onDone) {
+    phHalt();
+    phOn = true;
+    phList = (clips || []).slice();
+    phOnDone = onDone || null;
+    phAdvance();
+  }
+  function phAdvance() {
+    if (!phOn) return;
+    if (!phList.length) {
+      phCur = null;
+      const fn = phOnDone;
+      phOnDone = null;
+      if (fn) fn();
+      return;
+    }
+    phCur = phList.shift();
+    phTryAt = 0;
+    phLoad(phCur, 0);
+  }
+  function phLoad(clip, idx) {
+    if (!phOn || phCur !== clip) return;
+    if (!phAudio || idx >= 3) { phSpeak(clip); return; }
+    const srcs = phSrcs(clip.name);
+    if (idx >= srcs.length) { phSpeak(clip); return; }
+    phTryAt = idx;
+    try {
+      phAudio.pause();
+      phAudio.setAttribute("src", srcs[idx]);
+      phAudio.volume = 1;
+      const p = phAudio.play();
+      if (p && p.then) p.then(function () { phWatch(clip, idx); }).catch(function () { phLoad(clip, idx + 1); });
+      else phWatch(clip, idx);
+    } catch (e) { phLoad(clip, idx + 1); }
+  }
+  function phWatch(clip, idx) {
+    const mine = ++phGuard;
+    setTimeout(function () {
+      if (mine !== phGuard || phCur !== clip || !phOn) return;
+      try { if (!phAudio.readyState || phAudio.readyState < 2) phLoad(clip, idx + 1); } catch (e) {}
+    }, 6000);
+  }
+  function phEnVoice() {
+    try {
+      const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      let best = null, score = -1;
+      for (let i = 0; i < vs.length; i++) {
+        const v = vs[i] || {};
+        if (String(v.lang || "").toLowerCase().indexOf("en") !== 0) continue;
+        const nm = String(v.name || "");
+        let s = 0;
+        if (/samantha|ava|allison|susan|jenny|ana/i.test(nm)) s += 30;
+        if (/google/i.test(nm)) s += 20;
+        if (/en[-_]us/i.test(String(v.lang || ""))) s += 10;
+        if (s > score) { score = s; best = v; }
+      }
+      return best;
+    } catch (e) { return null; }
+  }
+  function phSpeak(clip) {
+    if (!speechOK || !clip || !clip.text) { phAdvance(); return; }
+    try {
+      const u = new window.SpeechSynthesisUtterance(clip.text);
+      u.lang = clip.lang === "en" ? "en-US" : "ko-KR";
+      u.rate = clip.lang === "en" ? 0.82 : 0.96;
+      const v = clip.lang === "en" ? phEnVoice() : (typeof koVoice === "function" ? koVoice() : null);
+      if (v) u.voice = v;
+      u.onend = function () { if (phOn) phAdvance(); };
+      u.onerror = function () { if (phOn) phAdvance(); };
+      window.speechSynthesis.speak(u);
+    } catch (e) { phAdvance(); }
+  }
+  if (phAudio) {
+    phAudio.addEventListener("ended", function () { if (phOn) phAdvance(); });
+    phAudio.addEventListener("error", function () { if (phOn && phCur) phLoad(phCur, phTryAt + 1); });
+  }
+
+  // ── 오늘 한 코스 했는지 (도장) ──
+  function phDoneKey() { return "woobin_pika_k" + activeKid + "_phonics"; }
+  function phDoneMap() {
+    try { return JSON.parse(localStorage.getItem(phDoneKey()) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function phDoneNo() { return Number(phDoneMap()[getTodayKey()]) || 0; }
+  function phMarkDone(dayNo) {
+    const m = phDoneMap();
+    m[getTodayKey()] = dayNo;
+    try { localStorage.setItem(phDoneKey(), JSON.stringify(m)); } catch (e) {}
+  }
+
+  function renderPhonicsHero() {
+    if (!phHero) return;
+    const d = phDayData(phTodayNo());
+    const done = phDoneNo();
+    document.getElementById("phonicsHeroKicker").textContent = done ? "🔤 파닉스 · 오늘 완료!" : "🔤 파닉스 · 하루 10분";
+    document.getElementById("phonicsHeroTitle").textContent = "하루 10분 파닉스";
+    document.getElementById("phonicsHeroSub").textContent = done
+      ? "Day " + d.n + " · " + d.theme + " — 오늘 도장 받았어요! 한 번 더 들을까요?"
+      : "Day " + d.n + " · " + d.theme + " — 소리 내어 따라 읽어요";
+    phHero.classList.toggle("done", !!done);
+    document.getElementById("phonicsHeroGo").textContent = done ? "🔁" : "▶";
+  }
+
+  const PH_STEPS = ["① 음가", "② 단어", "③ 퀴즈", "④ 복습"];
+  function renderPhSteps() {
+    const box = document.getElementById("phSteps");
+    box.innerHTML = "";
+    for (let i = 0; i < PH_STEPS.length; i++) {
+      const s = document.createElement("div");
+      s.className = "ph-step" + (i + 1 === phStep ? " on" : (i + 1 < phStep ? " done" : ""));
+      s.textContent = PH_STEPS[i];
+      box.appendChild(s);
+    }
+  }
+
+  function phGoStep(step) {
+    const d = phCurDay();
+    phStep = step;
+    phFinished = false;
+    for (let i = 1; i <= 4; i++) {
+      const p = document.getElementById("phStep" + i);
+      if (p) p.hidden = (i !== step);
+    }
+    renderPhSteps();
+    const nextBtn = document.getElementById("phNextBtn");
+    const playBtn = document.getElementById("phPlayBtn");
+    playBtn.textContent = "🔊 다시 듣기";
+    document.getElementById("phDayNum").textContent = "Day " + d.n;
+    document.getElementById("phDayTheme").textContent = d.theme;
+
+    if (step === 1) {
+      const tile = document.getElementById("phTile");
+      tile.textContent = d.tile;
+      tile.className = "ph-tile" + (String(d.tile).length > 3 ? " small" : "");
+      document.getElementById("phSoundHint").textContent = "‘" + d.hint + "’ 소리";
+      const ex = document.getElementById("phExamples");
+      ex.innerHTML = "";
+      (d.snd.ex || []).forEach(function (o) {
+        const b = document.createElement("div");
+        b.className = "ph-ex";
+        b.textContent = (o.e || "") + " " + o.w;
+        ex.appendChild(b);
+      });
+      nextBtn.textContent = "단어 읽기 ▶";
+      phPlay([phDayClip(d, "i"), phDayClip(d, "snd")]);
+    } else if (step === 2) {
+      phWordAt = 0;
+      phRenderWord();
+      nextBtn.textContent = "다음 단어 ▶";
+      phPlayWord();
+    } else if (step === 3) {
+      phQuizAt = 0;
+      nextBtn.textContent = "복습으로 ▶";
+      phRenderQuiz();
+    } else {
+      nextBtn.textContent = "✔ 다 했어요! 도장";
+      phRenderReview();
+      phPlay([phDayClip(d, "rv")]);
+    }
+  }
+
+  function phRenderWord() {
+    const d = phCurDay();
+    const w = d.words[phWordAt] || d.words[0];
+    document.getElementById("phWordNum").textContent = (phWordAt + 1) + " / " + d.words.length;
+    document.getElementById("phWordEmoji").textContent = w.e || "🔤";
+    document.getElementById("phWord").textContent = w.w;
+    document.getElementById("phWordKo").textContent = w.ko || "";
+    document.getElementById("phCount").textContent = "";
+    document.getElementById("phFollowTip").textContent = "잘 듣고, 따라 읽어 보세요!";
+  }
+  function phPlayWord() {
+    const d = phCurDay();
+    phPlay([phVoiceClip(PHONICS_VOICE.follow), phWordClip(d, phWordAt)], phCountdown);
+  }
+  function phCountdown() {
+    const el = document.getElementById("phCount");
+    const tip = document.getElementById("phFollowTip");
+    let n = 3;
+    function tick() {
+      if (!el) return;
+      if (n > 0) {
+        el.textContent = String(n);
+        el.classList.remove("pulse");
+        void el.offsetWidth;
+        el.classList.add("pulse");
+        playSfx("click");
+        n--;
+        setTimeout(tick, 900);
+      } else {
+        el.textContent = "🎤";
+        if (tip) tip.textContent = "크게 따라 읽었다면 다음 단어로!";
+      }
+    }
+    tick();
+  }
+
+  function phQuizTarget() {
+    const d = phCurDay();
+    return d.words[(phQuizAt + d.n) % d.words.length];
+  }
+  function phRenderQuiz() {
+    const d = phCurDay();
+    const n = d.words.length;
+    const ti = (phQuizAt + d.n) % n;
+    const target = d.words[ti];
+    const opts = [target];
+    let k = 1;
+    while (opts.length < 3 && k < n + 3) {
+      const cand = d.words[(ti + k * 2 + 1) % n];
+      if (opts.indexOf(cand) < 0) opts.push(cand);
+      k++;
+    }
+    const order = (phQuizAt % 2 === 0) ? [0, 1, 2] : [2, 0, 1];
+    const box = document.getElementById("phQuizOpts");
+    box.innerHTML = "";
+    order.forEach(function (oi, idx) {
+      const o = opts[oi];
+      if (!o) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ph-opt";
+      b.textContent = o.w;
+      b.dataset.w = o.w;
+      b.dataset.opt = String(idx);
+      b.addEventListener("click", function () { phAnswer(b, o, target); });
+      box.appendChild(b);
+    });
+    document.getElementById("phQuizLead").textContent = "🔊 " + (phQuizAt + 1) + "번 문제 — 잘 듣고 골라 봐요!";
+    document.getElementById("phQuizFb").textContent = "";
+    const clips = phQuizAt === 0
+      ? [phVoiceClip(PHONICS_VOICE.quiz), phWordClip(d, ti)]
+      : [phWordClip(d, ti)];
+    phPlay(clips);
+  }
+  function phAnswer(btn, pick, target) {
+    if (phLock) return;
+    const fb = document.getElementById("phQuizFb");
+    if (String(pick.w) === String(target.w)) {
+      phLock = true;
+      btn.classList.add("right");
+      if (fb) fb.textContent = "⭕ 정답! " + (target.e || "") + " " + target.w;
+      playSfx("success");
+      vibrate([20, 30, 60]);
+      phPlay([phVoiceClip(PHONICS_VOICE.great)]);
+      setTimeout(function () {
+        phLock = false;
+        const d = phCurDay();
+        const total = Math.min(5, d.words.length);
+        phQuizAt++;
+        if (phQuizAt >= total) phGoStep(4);
+        else phRenderQuiz();
+      }, 1800);
+    } else {
+      btn.classList.add("wrong");
+      if (fb) fb.textContent = "다시 들어 볼까요?";
+      playSfx("click");
+      phPlay([phVoiceClip(PHONICS_VOICE.retry), phWordClip(phCurDay(), (phQuizAt + phCurDay().n) % phCurDay().words.length)]);
+    }
+  }
+
+  function phRenderReview() {
+    const d = phCurDay();
+    const grid = document.getElementById("phReviewGrid");
+    grid.innerHTML = "";
+    d.words.forEach(function (w, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ph-rev";
+      b.textContent = (w.e || "") + " " + w.w;
+      b.addEventListener("click", function () {
+        playSfx("click");
+        phPlay([phWordClip(phCurDay(), i)]);
+      });
+      grid.appendChild(b);
+    });
+    const box = document.getElementById("phStampBox");
+    if (box) {
+      box.hidden = !phDoneNo();
+      if (phDoneNo()) box.textContent = "🔤 오늘의 파닉스 도장! Day " + phDoneNo() + " 끝냈어요";
+    }
+  }
+
+  function phFinishDay() {
+    const d = phCurDay();
+    const had = phDoneNo();
+    if (!had) {
+      phMarkDone(d.n);
+      playSfx("success");
+      vibrate([30, 40, 90]);
+      burstFrom(phModal, 18);
+    }
+    const box = document.getElementById("phStampBox");
+    if (box) {
+      box.hidden = false;
+      box.textContent = "🔤 오늘의 파닉스 도장! Day " + d.n + " · " + d.theme + " 끝냈어요";
+    }
+    const nextBtn = document.getElementById("phNextBtn");
+    nextBtn.textContent = "닫기";
+    phFinished = true;
+    phPlay([phVoiceClip(PHONICS_VOICE.done)]);
+    renderPhonicsHero();
+  }
+
+  function phStartDay(dayNo) {
+    phDayN = dayNo || phTodayNo();
+    phWordAt = 0;
+    phQuizAt = 0;
+    phLock = false;
+    phGoStep(1);
+  }
+  function phReplay() {
+    const d = phCurDay();
+    if (phStep === 1) phPlay([phDayClip(d, "i"), phDayClip(d, "snd")]);
+    else if (phStep === 2) phPlayWord();
+    else if (phStep === 3) phPlay([phWordClip(d, (phQuizAt + d.n) % d.words.length)]);
+    else phPlay([phDayClip(d, "rv")]);
+  }
+
+  function openPhonics() {
+    if (!phModal) return;
+    phModal.classList.add("open");
+    pauseBgmForStory();
+    phStartDay(phTodayNo());
+  }
+  function closePhonics() {
+    phOn = false;
+    phLock = false;
+    phHalt();
+    phModal.classList.remove("open");
+    resumeBgmForStory();
+    renderPhonicsHero();
+  }
+
+  if (phHero) {
+    phHero.addEventListener("click", function () { playSfx("click"); openPhonics(); });
+  }
+  document.getElementById("closePhonics").addEventListener("click", function () { playSfx("click"); closePhonics(); });
+  if (phModal) {
+    phModal.addEventListener("click", function (e) { if (e.target === phModal) closePhonics(); });
+  }
+  document.getElementById("phPlayBtn").addEventListener("click", function () { playSfx("click"); phReplay(); });
+  document.getElementById("phNextBtn").addEventListener("click", function () {
+    playSfx("click");
+    const d = phCurDay();
+    if (phStep === 1) { phGoStep(2); return; }
+    if (phStep === 2) {
+      if (phWordAt + 1 < d.words.length) {
+        phWordAt++;
+        phRenderWord();
+        phPlayWord();
+      } else {
+        phGoStep(3);
+      }
+      return;
+    }
+    if (phStep === 3) { phGoStep(4); return; }
+    if (phFinished) { closePhonics(); return; }
+    phFinishDay();
+  });
+  document.getElementById("phPrevDay").addEventListener("click", function () {
+    playSfx("click");
+    const n = PHONICS.length;
+    phStartDay(phDayN <= 1 ? n : phDayN - 1);
+  });
+  document.getElementById("phNextDay").addEventListener("click", function () {
+    playSfx("click");
+    const n = PHONICS.length;
+    phStartDay(phDayN >= n ? 1 : phDayN + 1);
+  });
+  renderPhonicsHero();
 
   // BGM (mp3 through <audio> — iPhone plays it after a tap; AudioContext does not exist there)
   const bgmAudio = document.getElementById("bgmAudio");
