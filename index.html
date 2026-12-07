@@ -5867,6 +5867,7 @@
   const phAudio = document.getElementById("phonicsAudio");
   const phHero = document.getElementById("phonicsHeroBtn");
   let phDayN = 1, phStep = 0, phWordAt = 0, phQuizAt = 0, phFinished = false, phLock = false;
+  let phWordSeq = 0;
   let phList = [], phCur = null, phTryAt = 0, phOn = false, phGuard = 0, phOnDone = null;
 
   function phPad(n) { return (n < 10 ? "0" : "") + n; }
@@ -6071,6 +6072,7 @@
   function phRenderWord() {
     const d = phCurDay();
     const w = d.words[phWordAt] || d.words[0];
+    phWordSeq++;
     document.getElementById("phWordNum").textContent = (phWordAt + 1) + " / " + d.words.length;
     const letterEl = document.getElementById("phWordLetter");
     if (letterEl) {
@@ -6083,16 +6085,25 @@
     document.getElementById("phCount").textContent = "";
     document.getElementById("phFollowTip").textContent = "잘 듣고, 따라 읽어 보세요!";
   }
-  function phPlayWord() {
+  // 단어는 두 번 들어요 — 한 번 듣고 따라 읽고, 한 번 더 듣고 또 따라 읽기
+  function phPlayWord(round) {
     const d = phCurDay();
-    phPlay([phVoiceClip(PHONICS_VOICE.follow), phWordClip(d, phWordAt)], phCountdown);
+    const seq = phWordSeq;
+    round = round || 1;
+    const tip = document.getElementById("phFollowTip");
+    if (tip) tip.textContent = round === 1 ? "잘 듣고, 따라 읽어 보세요!" : "한 번 더! 듣고 따라 읽어 보세요!";
+    const clips = round === 1
+      ? [phVoiceClip(PHONICS_VOICE.follow), phWordClip(d, phWordAt)]
+      : [phWordClip(d, phWordAt)];
+    phPlay(clips, function () { phCountdown(round, seq); });
   }
-  function phCountdown() {
+  function phCountdown(round, seq) {
     const el = document.getElementById("phCount");
     const tip = document.getElementById("phFollowTip");
     let n = 3;
     function tick() {
       if (!el) return;
+      if (seq !== phWordSeq) return;      // 아이가 벌써 다른 단어로 넘어갔어요
       if (n > 0) {
         el.textContent = String(n);
         el.classList.remove("pulse");
@@ -6103,7 +6114,14 @@
         setTimeout(tick, 900);
       } else {
         el.textContent = "🎤";
-        if (tip) tip.textContent = "크게 따라 읽었다면 다음 단어로!";
+        if (round !== 2) {
+          if (tip) tip.textContent = "한 번 더 들어 볼까요?";
+          setTimeout(function () {
+            if (seq === phWordSeq && phStep === 2) phPlayWord(2);
+          }, 900);
+        } else if (tip) {
+          tip.textContent = "크게 따라 읽었다면 다음 단어로!";
+        }
       }
     }
     tick();
@@ -6226,7 +6244,7 @@
   function phReplay() {
     const d = phCurDay();
     if (phStep === 1) phPlay([phDayClip(d, "i"), phDayClip(d, "snd")]);
-    else if (phStep === 2) phPlayWord();
+    else if (phStep === 2) phPlayWord(2);
     else if (phStep === 3) phPlay([phWordClip(d, (phQuizAt + d.n) % d.words.length)]);
     else phPlay([phDayClip(d, "rv")]);
   }
