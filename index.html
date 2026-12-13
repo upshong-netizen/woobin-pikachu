@@ -1520,6 +1520,31 @@
   .eng-done-btn.already { background: #16B36B; box-shadow: 0 6px 16px rgba(22, 179, 107, 0.25); }
   .m-card.eng-wide { grid-column: 1 / -1; }
 
+  .news-hero.eng-hero {
+    margin-bottom: 11px;
+    border-color: #B7D3FF;
+    background: linear-gradient(135deg, #F0F6FF 0%, #E6F0FF 52%, #FFF7E0 100%);
+    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.14);
+  }
+  .news-hero.eng-hero .nh-icon { border-color: #B7D3FF; box-shadow: inset 0 -3px 0 rgba(59, 130, 246, 0.12); }
+  .news-hero.eng-hero .nh-kicker { color: #1D4ED8; background: #DBEAFE; }
+  .news-hero.eng-hero .nh-go { background: #3B82F6; box-shadow: 0 6px 14px rgba(59, 130, 246, 0.30); }
+  .news-hero.eng-hero.done {
+    background: #EAF9EE; border-color: #8FD9A5;
+    box-shadow: 0 8px 18px rgba(47, 163, 92, 0.14);
+  }
+  .news-hero.eng-hero.done .nh-icon { border-color: #8FD9A5; }
+  .news-hero.eng-hero.done .nh-kicker { color: #1F7A3E; background: #D6F2DF; }
+  .news-hero.eng-hero.done .nh-go { background: #16B36B; box-shadow: 0 6px 14px rgba(22, 179, 107, 0.3); }
+  .eng-card.speaking {
+    border-color: #3B82F6; background: #EFF6FF;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  }
+  .eng-auto-btn {
+    width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #BFDBFE;
+    background: #EFF6FF; color: #1D4ED8; font-family: "Jua", sans-serif; font-size: 14.5px;
+    cursor: pointer; margin-bottom: 10px;
+  }
 </style>
 </head>
 <body>
@@ -1657,6 +1682,16 @@
     <div class="missions-head" style="margin-top:4px">
       <div class="missions-title"><svg class="moon-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="moonBody" cx="36%" cy="32%" r="74%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F6F9FD"/><stop offset="1" stop-color="#DDE5F1"/></radialGradient></defs><circle cx="12" cy="12" r="9.1" fill="url(#moonBody)" stroke="#C7D3E4" stroke-width="0.9"/><ellipse cx="8.9" cy="9.1" rx="1.75" ry="1.6" fill="#E6ECF6" opacity="0.9"/><ellipse cx="14.7" cy="13.6" rx="2.15" ry="1.95" fill="#E8EEF7" opacity="0.85"/><ellipse cx="9.9" cy="15.6" rx="1.15" ry="1.05" fill="#EBF0F8" opacity="0.8"/><ellipse cx="15.1" cy="8.2" rx="0.95" ry="0.85" fill="#EDF2F9" opacity="0.8"/></svg> 저녁 미션 <span class="m-card bonus-head-tag" id="bonusHeadTag">5개 다 하면 ⭐+1</span></div>
     </div>
+    <!-- 저녁 미션 1번: 1일 3영어 단어 (학습창에서 3단어 자동 재생 후 완료) -->
+    <button class="news-hero eng-hero" id="engHeroBtn" type="button" aria-label="오늘의 1일 3영어 단어">
+      <span class="nh-icon" id="engHeroIcon" aria-hidden="true">🔤</span>
+      <span class="nh-body">
+        <span class="nh-kicker" id="engHeroKicker">🔤 저녁 미션 · 영어 단어</span>
+        <span class="nh-title" id="engHeroTitle">오늘의 1일 3영어 단어</span>
+        <span class="nh-sub" id="engHeroSub">3단어 자동 읽어주기 · 저녁 미션 5개 중 1개</span>
+      </span>
+      <span class="nh-go" id="engHeroGo" aria-hidden="true">▶</span>
+    </button>
     <section class="missions-bonus-grid" id="bonusGrid"></section>
   </div>
 
@@ -1888,6 +1923,7 @@
       </div>
       <button class="eng-daynav" id="engNextDay" type="button" aria-label="다음 날">›</button>
     </div>
+    <button class="eng-auto-btn" id="engAutoBtn" type="button">🔊 3단어 처음부터 다시 듣기</button>
     <div class="eng-cards" id="engCardsList"></div>
     <button class="eng-done-btn" id="engCompleteBtn" type="button">✅ 3단어 모두 읽었어요! (완료 체크)</button>
   </div>
@@ -2855,6 +2891,7 @@
     grid.innerHTML = "";
     bonusGrid.innerHTML = "";
     const storyIdx = storyMissionIndex(s.missions);
+    renderEngHero(s);
     const storyDone = storyIdx >= 0 && isDone(activeKid, storyIdx);
     let doneCount = 0;
     let baseDone = 0;
@@ -2871,6 +2908,7 @@
       card.type = "button";
       const slot = idx < 4 ? idx : ((idx - 5) % 4 + 4) % 4;
       const isEng = isEnglishWordMission(m);
+      if (isEng) return;
       card.className = `m-card ${idx < 4 ? "c" + slot : "b" + slot} bonus ${isEng ? "eng-wide" : ""} ${done ? "done" : ""}`;
       if (card.dataset) card.dataset.idx = String(idx);
       card.innerHTML = `
@@ -3977,6 +4015,10 @@
 
   // 체크 연출을 붙일 카드 찾기 — '아침 상식'은 위쪽 큰 카드, 나머지는 목록 카드
   function missionCardElement(idx) {
+    if (idx === engWordMissionIndex()) {
+      const hero = document.getElementById("engHeroBtn");
+      if (hero) return hero;
+    }
     if (idx === storyMissionIndex()) {
       const hero = document.getElementById("newsHeroBtn");
       if (hero) return hero;
@@ -5562,7 +5604,7 @@
     d.words.forEach((item, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "eng-card" + (engChecked[i] ? " checked" : "");
+      btn.className = "eng-card" + (engChecked[i] ? " checked" : "") + (engSpeakingIdx === i ? " speaking" : "");
       btn.innerHTML = `
         <div class="eng-em">${item.em}</div>
         <div class="eng-body">
@@ -5589,6 +5631,101 @@
     doneBtn.textContent = alreadyDone ? "⭐ 오늘 3단어 미션 완료! (닫기)" : "✅ 3단어 모두 읽었어요! (완료 체크)";
   }
 
+  let engSpeakingIdx = -1;
+  let engAutoSeq = 0;
+  let engAutoTimer = null;
+
+  function stopEngAuto() {
+    engAutoSeq++;
+    engSpeakingIdx = -1;
+    if (engAutoTimer) { clearTimeout(engAutoTimer); engAutoTimer = null; }
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    const ab = document.getElementById("engAutoBtn");
+    if (ab) ab.textContent = "🔊 3단어 처음부터 다시 듣기";
+  }
+
+  function speakAndWait(word, seq, onDone) {
+    let finished = false;
+    const finish = () => {
+      if (finished || seq !== engAutoSeq) return;
+      finished = true;
+      onDone();
+    };
+    const fallback = setTimeout(finish, 2300);
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = "en-US";
+        u.rate = 0.82;
+        u.onend = () => { clearTimeout(fallback); finish(); };
+        u.onerror = () => { clearTimeout(fallback); finish(); };
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function playEngWordsAuto() {
+    stopEngAuto();
+    const seq = ++engAutoSeq;
+    const d = ENG_WORDS_DAYS[engDayIdx] || ENG_WORDS_DAYS[0];
+    const ab = document.getElementById("engAutoBtn");
+    if (ab) ab.textContent = "⏹ 읽어주기 멈춤";
+
+    function step(i) {
+      if (seq !== engAutoSeq) return;
+      if (i >= d.words.length) {
+        engSpeakingIdx = -1;
+        if (ab) ab.textContent = "🔊 3단어 처음부터 다시 듣기";
+        renderEngWordModal();
+        return;
+      }
+      engSpeakingIdx = i;
+      engChecked[i] = true;
+      renderEngWordModal();
+      speakAndWait(d.words[i].w, seq, () => {
+        if (seq !== engAutoSeq) return;
+        engAutoTimer = setTimeout(() => step(i + 1), 650);
+      });
+    }
+    step(0);
+  }
+
+  function engWordMissionIndex(missions) {
+    const arr = missions || (loadKidSettings(activeKid).missions || []);
+    for (let i = 0; i < arr.length; i++) if (isEnglishWordMission(arr[i])) return i;
+    return -1;
+  }
+
+  function renderEngHero(s) {
+    const hero = document.getElementById("engHeroBtn");
+    if (!hero) return;
+    const idx = engWordMissionIndex(s.missions);
+    const m = idx >= 0 ? s.missions[idx] : { icon: "🔤", name: "1일 3영어 단어" };
+    const done = idx >= 0 && isDone(activeKid, idx);
+    const d = ENG_WORDS_DAYS[engTodayIdx()] || ENG_WORDS_DAYS[0];
+    const icon = document.getElementById("engHeroIcon");
+    const kicker = document.getElementById("engHeroKicker");
+    const title = document.getElementById("engHeroTitle");
+    const sub = document.getElementById("engHeroSub");
+    const go = document.getElementById("engHeroGo");
+    if (icon) icon.textContent = m.icon || "🔤";
+    if (kicker) kicker.textContent = done ? "✅ 저녁 미션 · 영어 단어 완료" : "🔤 저녁 미션 · 영어 단어";
+    if (title) title.textContent = done ? `${m.name} 완료!` : `오늘의 ${m.name}`;
+    if (sub) sub.textContent = done
+      ? "다시 들으려면 톡! 체크는 그대로 남아 있어요"
+      : `Day ${engTodayIdx() + 1} · ${d.theme} · 누르면 3단어 자동 재생`;
+    if (go) {
+      go.innerHTML = done ? starSvg("nh-star") : "▶";
+      go.classList.toggle("nh-check", done);
+    }
+    hero.classList.toggle("done", done);
+  }
+  document.getElementById("engHeroBtn").addEventListener("click", () => {
+    playSfx("click");
+    openEngWordModal(engWordMissionIndex());
+  });
+
   function openEngWordModal(idx) {
     engMissionIdx = idx;
     engDayIdx = engTodayIdx();
@@ -5596,12 +5733,19 @@
     engChecked = alreadyDone ? [true, true, true] : [false, false, false];
     renderEngWordModal();
     document.getElementById("engWordModal").classList.add("open");
+    playEngWordsAuto();
   }
 
   function closeEngWordModal() {
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    stopEngAuto();
     document.getElementById("engWordModal").classList.remove("open");
   }
+
+  document.getElementById("engAutoBtn").addEventListener("click", () => {
+    playSfx("click");
+    if (engSpeakingIdx >= 0) { stopEngAuto(); renderEngWordModal(); }
+    else playEngWordsAuto();
+  });
 
   document.getElementById("closeEngWord").addEventListener("click", () => { playSfx("click"); closeEngWordModal(); });
   document.getElementById("engWordModal").addEventListener("click", (e) => {
