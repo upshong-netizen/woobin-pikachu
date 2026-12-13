@@ -1471,6 +1471,55 @@
   }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .field-note { font-size: 10.5px; color: var(--muted); margin: -6px 0 10px; line-height: 1.4; }
+
+  /* ── 🔤 1일 3영어 단어 학습창 ─────────────────────────── */
+  .eng-modal { max-width: 460px; }
+  .eng-daybar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #F4F7FF; border: 1.5px solid #D9E4FF; border-radius: 14px;
+    padding: 8px 12px; margin-bottom: 12px;
+  }
+  .eng-daynav {
+    width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #D9E4FF;
+    background: #fff; font-size: 18px; font-weight: 800; color: #3B5BDB; cursor: pointer;
+  }
+  .eng-daytitle { text-align: center; }
+  .eng-daynum { font-family: "Jua", sans-serif; font-size: 16px; color: #2B4593; }
+  .eng-daytheme { font-size: 12px; color: #5C7390; margin-top: 1px; }
+  .eng-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .eng-card {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+    background: #FFFDF7; border: 2px solid #F1E4B8; border-radius: 16px;
+    padding: 12px 14px; cursor: pointer; transition: transform 0.12s, border-color 0.2s, background 0.2s;
+  }
+  .eng-card:active { transform: scale(0.98); }
+  .eng-card.checked { background: #ECFDF3; border-color: #6EE7B7; }
+  .eng-em {
+    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+    background: #FFF4CC; display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+  .eng-card.checked .eng-em { background: #D1FAE5; }
+  .eng-body { flex: 1 1 auto; min-width: 0; }
+  .eng-word-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .eng-word { font-family: "Jua", sans-serif; font-size: 22px; color: #1E293B; }
+  .eng-pron { font-size: 12.5px; color: #64748B; font-weight: 600; }
+  .eng-ko { font-size: 14.5px; font-weight: 800; color: #D9381E; margin-top: 2px; }
+  .eng-ex { font-size: 12px; color: #5C7390; margin-top: 3px; }
+  .eng-spk {
+    flex: 0 0 auto; padding: 7px 10px; border-radius: 11px; border: 1.5px solid #E2E8F0;
+    background: #fff; font-size: 12px; font-weight: 700; color: #334155;
+  }
+  .eng-card.checked .eng-spk { background: #10B981; border-color: #10B981; color: #fff; }
+  .eng-done-btn {
+    width: 100%; padding: 13px 16px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #FF8A3D, #F59E0B); color: #fff;
+    font-family: "Jua", sans-serif; font-size: 17px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+  }
+  .eng-done-btn.already { background: #16B36B; box-shadow: 0 6px 16px rgba(22, 179, 107, 0.25); }
+  .m-card.eng-wide { grid-column: 1 / -1; }
+
 </style>
 </head>
 <body>
@@ -1606,7 +1655,7 @@
     <section class="missions-grid" id="missionsGrid"></section>
 
     <div class="missions-head" style="margin-top:4px">
-      <div class="missions-title"><svg class="moon-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="moonBody" cx="36%" cy="32%" r="74%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F6F9FD"/><stop offset="1" stop-color="#DDE5F1"/></radialGradient></defs><circle cx="12" cy="12" r="9.1" fill="url(#moonBody)" stroke="#C7D3E4" stroke-width="0.9"/><ellipse cx="8.9" cy="9.1" rx="1.75" ry="1.6" fill="#E6ECF6" opacity="0.9"/><ellipse cx="14.7" cy="13.6" rx="2.15" ry="1.95" fill="#E8EEF7" opacity="0.85"/><ellipse cx="9.9" cy="15.6" rx="1.15" ry="1.05" fill="#EBF0F8" opacity="0.8"/><ellipse cx="15.1" cy="8.2" rx="0.95" ry="0.85" fill="#EDF2F9" opacity="0.8"/></svg> 저녁 미션 <span class="m-card bonus-head-tag" id="bonusHeadTag">4개 다 하면 ⭐+1</span></div>
+      <div class="missions-title"><svg class="moon-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="moonBody" cx="36%" cy="32%" r="74%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#F6F9FD"/><stop offset="1" stop-color="#DDE5F1"/></radialGradient></defs><circle cx="12" cy="12" r="9.1" fill="url(#moonBody)" stroke="#C7D3E4" stroke-width="0.9"/><ellipse cx="8.9" cy="9.1" rx="1.75" ry="1.6" fill="#E6ECF6" opacity="0.9"/><ellipse cx="14.7" cy="13.6" rx="2.15" ry="1.95" fill="#E8EEF7" opacity="0.85"/><ellipse cx="9.9" cy="15.6" rx="1.15" ry="1.05" fill="#EBF0F8" opacity="0.8"/><ellipse cx="15.1" cy="8.2" rx="0.95" ry="0.85" fill="#EDF2F9" opacity="0.8"/></svg> 저녁 미션 <span class="m-card bonus-head-tag" id="bonusHeadTag">5개 다 하면 ⭐+1</span></div>
     </div>
     <section class="missions-bonus-grid" id="bonusGrid"></section>
   </div>
@@ -1821,6 +1870,26 @@
     </div>
     <div class="news-done-note" id="newsDoneNote">🎧 끝까지 다 들으면 아침 상식 완료! 중간에 끄면 완료되지 않아요</div>
     <div class="news-meta-line" id="newsMetaLine">피카츄가 매일 아침 새로운 상식 두 가지를 가져와요 ⚡</div>
+  </div>
+</div>
+
+<!-- 🔤 1일 3영어 단어 학습창 Modal -->
+<div class="modal-backdrop" id="engWordModal" role="dialog" aria-modal="true">
+  <div class="modal eng-modal">
+    <h2>
+      <span>🔤 오늘의 1일 3영어 단어</span>
+      <button class="refresh-mini" id="closeEngWord" type="button">닫기 ✕</button>
+    </h2>
+    <div class="eng-daybar">
+      <button class="eng-daynav" id="engPrevDay" type="button" aria-label="이전 날">‹</button>
+      <div class="eng-daytitle">
+        <div class="eng-daynum" id="engDayNum">Day 1</div>
+        <div class="eng-daytheme" id="engDayTheme">과일</div>
+      </div>
+      <button class="eng-daynav" id="engNextDay" type="button" aria-label="다음 날">›</button>
+    </div>
+    <div class="eng-cards" id="engCardsList"></div>
+    <button class="eng-done-btn" id="engCompleteBtn" type="button">✅ 3단어 모두 읽었어요! (완료 체크)</button>
   </div>
 </div>
 
@@ -2767,16 +2836,18 @@
       const card = document.createElement("button");
       card.type = "button";
       const slot = idx < 4 ? idx : ((idx - 5) % 4 + 4) % 4;
-      card.className = `m-card ${idx < 4 ? "c" + slot : "b" + slot} bonus ${done ? "done" : ""}`;
+      const isEng = isEnglishWordMission(m);
+      card.className = `m-card ${idx < 4 ? "c" + slot : "b" + slot} bonus ${isEng ? "eng-wide" : ""} ${done ? "done" : ""}`;
       if (card.dataset) card.dataset.idx = String(idx);
       card.innerHTML = `
         ${starSvg("m-star")}
         <div class="m-icon">${m.icon}</div>
         <div class="m-name">${m.name}</div>
-        <span class="m-btn">${done ? "⭐ 다 했어요" : (isStoryMission(m) ? "🎧 눌러서 바로 듣기" : "👆 다 하면 꾹!")}</span>
+        <span class="m-btn">${done ? "⭐ 다 했어요" : (isEng ? "🔤 눌러서 3단어 학습!" : (isStoryMission(m) ? "🎧 눌러서 바로 듣기" : "👆 다 하면 꾹!"))}</span>
       `;
       card.addEventListener("click", () => {
-        toggleMission(idx);
+        if (isEng) { playSfx("click"); openEngWordModal(idx); }
+        else toggleMission(idx);
       });
       if (idx < 4) grid.appendChild(card);
       else bonusGrid.appendChild(card);
@@ -5268,6 +5339,260 @@
 
   /* 이 보드는 이 기기에만 저장합니다 (실시간 연동 없음) */
   function syncTouch() {}
+
+  
+  // ── 🔤 1일 3영어 단어 학습창 ────────────────────────────────
+  const ENG_WORDS_DAYS = [
+    { theme: "맛있는 과일", words: [
+      { w: "apple", ko: "사과", pron: "애플", em: "🍎", ex: "A red apple!" },
+      { w: "banana", ko: "바나나", pron: "버내너", em: "🍌", ex: "Yellow banana!" },
+      { w: "grape", ko: "포도", pron: "그레이프", em: "🍇", ex: "Sweet grapes!" }
+    ]},
+    { theme: "귀여운 동물", words: [
+      { w: "lion", ko: "사자", pron: "라이언", em: "🦁", ex: "A brave lion!" },
+      { w: "rabbit", ko: "토끼", pron: "래빗", em: "🐰", ex: "Jump like a rabbit!" },
+      { w: "elephant", ko: "코끼리", pron: "엘리펀트", em: "🐘", ex: "A big elephant!" }
+    ]},
+    { theme: "알록달록 색깔", words: [
+      { w: "red", ko: "빨간색", pron: "레드", em: "❤️", ex: "Red like a strawberry!" },
+      { w: "blue", ko: "파란색", pron: "블루", em: "💙", ex: "Blue like the sky!" },
+      { w: "yellow", ko: "노란색", pron: "옐로우", em: "💛", ex: "Yellow like Pikachu!" }
+    ]},
+    { theme: "사랑하는 가족", words: [
+      { w: "mom", ko: "엄마", pron: "맘", em: "👩", ex: "I love Mom!" },
+      { w: "dad", ko: "아빠", pron: "대드", em: "👨", ex: "I love Dad!" },
+      { w: "baby", ko: "아기", pron: "베이비", em: "👶", ex: "A cute baby!" }
+    ]},
+    { theme: "부릉부릉 탈것", words: [
+      { w: "car", ko: "자동차", pron: "카", em: "🚗", ex: "Go, car, go!" },
+      { w: "bus", ko: "버스", pron: "버스", em: "🚌", ex: "A yellow bus!" },
+      { w: "train", ko: "기차", pron: "트레인", em: "🚆", ex: "Choo-choo train!" }
+    ]},
+    { theme: "오늘의 날씨", words: [
+      { w: "sun", ko: "해", pron: "선", em: "☀️", ex: "The bright sun!" },
+      { w: "rain", ko: "비", pron: "레인", em: "🌧️", ex: "Rain, rain, go away!" },
+      { w: "cloud", ko: "구름", pron: "클라우드", em: "☁️", ex: "A fluffy cloud!" }
+    ]},
+    { theme: "우리 몸", words: [
+      { w: "eye", ko: "눈", pron: "아이", em: "👀", ex: "Blink my eyes!" },
+      { w: "nose", ko: "코", pron: "노우즈", em: "👃", ex: "Touch my nose!" },
+      { w: "mouth", ko: "입", pron: "마우스", em: "👄", ex: "Open my mouth!" }
+    ]},
+    { theme: "우리 집", words: [
+      { w: "bed", ko: "침대", pron: "베드", em: "🛏️", ex: "Time for bed!" },
+      { w: "door", ko: "문", pron: "도어", em: "🚪", ex: "Open the door!" },
+      { w: "chair", ko: "의자", pron: "체어", em: "🪑", ex: "Sit on the chair!" }
+    ]},
+    { theme: "맛있는 음식", words: [
+      { w: "bread", ko: "빵", pron: "브레드", em: "🍞", ex: "Soft bread!" },
+      { w: "milk", ko: "우유", pron: "밀크", em: "🥛", ex: "Drink warm milk!" },
+      { w: "egg", ko: "달걀", pron: "에그", em: "🥚", ex: "A round egg!" }
+    ]},
+    { theme: "반짝이는 자연", words: [
+      { w: "tree", ko: "나무", pron: "트리", em: "🌳", ex: "A tall tree!" },
+      { w: "flower", ko: "꽃", pron: "플라워", em: "🌸", ex: "A pretty flower!" },
+      { w: "star", ko: "별", pron: "스타", em: "⭐", ex: "Twinkle, twinkle, little star!" }
+    ]},
+    { theme: "바다 친구들", words: [
+      { w: "fish", ko: "물고기", pron: "피쉬", em: "🐟", ex: "Swim, little fish!" },
+      { w: "whale", ko: "고래", pron: "웨일", em: "🐳", ex: "A giant whale!" },
+      { w: "crab", ko: "게", pron: "크랩", em: "🦀", ex: "Walk like a crab!" }
+    ]},
+    { theme: "신나는 모험", words: [
+      { w: "dino", ko: "공룡", pron: "다이노", em: "🦖", ex: "Roar! A dino!" },
+      { w: "rocket", ko: "로켓", pron: "로켓", em: "🚀", ex: "Fly to space!" },
+      { w: "robot", ko: "로봇", pron: "로봇", em: "🤖", ex: "Beep-boop robot!" }
+    ]},
+    { theme: "내가 입는 옷", words: [
+      { w: "hat", ko: "모자", pron: "햇", em: "🧢", ex: "Put on my hat!" },
+      { w: "shoes", ko: "신발", pron: "슈즈", em: "👟", ex: "Tie my shoes!" },
+      { w: "coat", ko: "외투", pron: "코트", em: "🧥", ex: "Wear a warm coat!" }
+    ]},
+    { theme: "재밌는 놀이", words: [
+      { w: "book", ko: "책", pron: "북", em: "📖", ex: "Read a book!" },
+      { w: "ball", ko: "공", pron: "볼", em: "⚽", ex: "Kick the ball!" },
+      { w: "toy", ko: "장난감", pron: "토이", em: "🧸", ex: "My favorite toy!" }
+    ]},
+    { theme: "나의 기분", words: [
+      { w: "happy", ko: "행복한", pron: "해피", em: "😄", ex: "I am happy!" },
+      { w: "brave", ko: "용감한", pron: "브레이브", em: "🦸", ex: "Be brave!" },
+      { w: "sleepy", ko: "졸린", pron: "슬리피", em: "😴", ex: "I am sleepy!" }
+    ]},
+    { theme: "움직여 보자", words: [
+      { w: "run", ko: "달리다", pron: "런", em: "🏃", ex: "Run fast!" },
+      { w: "jump", ko: "점프하다", pron: "점프", em: "🦘", ex: "Jump high!" },
+      { w: "smile", ko: "웃다", pron: "스마일", em: "😊", ex: "Give a big smile!" }
+    ]},
+    { theme: "숫자 세기", words: [
+      { w: "one", ko: "하나", pron: "원", em: "1️⃣", ex: "One Pikachu!" },
+      { w: "two", ko: "둘", pron: "투", em: "2️⃣", ex: "Two stars!" },
+      { w: "three", ko: "셋", pron: "쓰리", em: "3️⃣", ex: "Three words!" }
+    ]},
+    { theme: "예쁜 모양", words: [
+      { w: "circle", ko: "동그라미", pron: "서클", em: "⭕", ex: "A big circle!" },
+      { w: "heart", ko: "하트", pron: "하트", em: "💖", ex: "A pink heart!" },
+      { w: "square", ko: "네모", pron: "스퀘어", em: "🟦", ex: "A blue square!" }
+    ]},
+    { theme: "작은 곤충", words: [
+      { w: "bee", ko: "벌", pron: "비", em: "🐝", ex: "Buzz, buzz, bee!" },
+      { w: "ant", ko: "개미", pron: "앤트", em: "🐜", ex: "A tiny ant!" },
+      { w: "butterfly", ko: "나비", pron: "버터플라이", em: "🦋", ex: "Fly, butterfly!" }
+    ]},
+    { theme: "달콤한 간식", words: [
+      { w: "cake", ko: "케이크", pron: "케이크", em: "🍰", ex: "Yummy cake!" },
+      { w: "cookie", ko: "쿠키", pron: "쿠키", em: "🍪", ex: "Sweet cookie!" },
+      { w: "juice", ko: "주스", pron: "주스", em: "🧃", ex: "Orange juice!" }
+    ]},
+    { theme: "넓은 하늘", words: [
+      { w: "moon", ko: "달", pron: "문", em: "🌙", ex: "Goodnight, moon!" },
+      { w: "sky", ko: "하늘", pron: "스카이", em: "🌤️", ex: "Look at the sky!" },
+      { w: "rainbow", ko: "무지개", pron: "레인보우", em: "🌈", ex: "A colorful rainbow!" }
+    ]},
+    { theme: "계절 여행", words: [
+      { w: "spring", ko: "봄", pron: "스프링", em: "🌷", ex: "Warm spring!" },
+      { w: "summer", ko: "여름", pron: "서머", em: "🏖️", ex: "Sunny summer!" },
+      { w: "snow", ko: "눈", pron: "스노우", em: "❄️", ex: "White snow!" }
+    ]},
+    { theme: "신나는 음악", words: [
+      { w: "piano", ko: "피아노", pron: "피아노", em: "🎹", ex: "Play the piano!" },
+      { w: "drum", ko: "드럼", pron: "드럼", em: "🥁", ex: "Boom, boom, drum!" },
+      { w: "song", ko: "노래", pron: "송", em: "🎵", ex: "Sing a song!" }
+    ]},
+    { theme: "스포츠 시간", words: [
+      { w: "kick", ko: "차다", pron: "킥", em: "⚽", ex: "Kick the ball!" },
+      { w: "swim", ko: "수영하다", pron: "스윔", em: "🏊", ex: "Swim in the pool!" },
+      { w: "win", ko: "이기다", pron: "윈", em: "🏆", ex: "We can win!" }
+    ]},
+    { theme: "동물원 친구", words: [
+      { w: "bear", ko: "곰", pron: "베어", em: "🐻", ex: "A brown bear!" },
+      { w: "tiger", ko: "호랑이", pron: "타이거", em: "🐯", ex: "A strong tiger!" },
+      { w: "monkey", ko: "원숭이", pron: "멍키", em: "🐒", ex: "Funny monkey!" }
+    ]},
+    { theme: "식탁 위 물건", words: [
+      { w: "cup", ko: "컵", pron: "컵", em: "🥤", ex: "Hold the cup!" },
+      { w: "spoon", ko: "숟가락", pron: "스푼", em: "🥄", ex: "Use a spoon!" },
+      { w: "water", ko: "물", pron: "워터", em: "💧", ex: "Drink water!" }
+    ]},
+    { theme: "우리 동네", words: [
+      { w: "park", ko: "공원", pron: "파크", em: "🏞️", ex: "Play at the park!" },
+      { w: "store", ko: "가게", pron: "스토어", em: "🏪", ex: "Go to the store!" },
+      { w: "light", ko: "불빛", pron: "라이트", em: "💡", ex: "Turn on the light!" }
+    ]},
+    { theme: "하루의 시간", words: [
+      { w: "morning", ko: "아침", pron: "모닝", em: "🌅", ex: "Good morning!" },
+      { w: "night", ko: "밤", pron: "나이트", em: "🌃", ex: "Good night!" },
+      { w: "today", ko: "오늘", pron: "투데이", em: "📅", ex: "Have fun today!" }
+    ]},
+    { theme: "예쁜 인사말", words: [
+      { w: "hello", ko: "안녕", pron: "헬로우", em: "👋", ex: "Hello, Pikachu!" },
+      { w: "thanks", ko: "고마워", pron: "땡스", em: "🙏", ex: "Thanks a lot!" },
+      { w: "good", ko: "좋아·최고", pron: "굿", em: "👍", ex: "Very good!" }
+    ]},
+    { theme: "나의 꿈", words: [
+      { w: "dream", ko: "꿈", pron: "드림", em: "💭", ex: "Have a sweet dream!" },
+      { w: "hero", ko: "영웅", pron: "히어로", em: "⚡", ex: "You are a hero!" },
+      { w: "friend", ko: "친구", pron: "프렌드", em: "🤝", ex: "Best friend!" }
+    ]}
+  ];
+
+  function isEnglishWordMission(m) {
+    return !!(m && String(m.name || "").indexOf("영어 단어") !== -1);
+  }
+  function engTodayIdx() {
+    const ms = Date.parse(getTodayKey() + "T00:00:00Z");
+    const days = Math.floor(ms / 86400000);
+    return ((days % ENG_WORDS_DAYS.length) + ENG_WORDS_DAYS.length) % ENG_WORDS_DAYS.length;
+  }
+  let engDayIdx = 0;
+  let engMissionIdx = -1;
+  let engChecked = [false, false, false];
+
+  function speakEngWord(word) {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function renderEngWordModal() {
+    const d = ENG_WORDS_DAYS[engDayIdx] || ENG_WORDS_DAYS[0];
+    document.getElementById("engDayNum").textContent = "Day " + (engDayIdx + 1);
+    document.getElementById("engDayTheme").textContent = d.theme;
+    const list = document.getElementById("engCardsList");
+    list.innerHTML = "";
+    d.words.forEach((item, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "eng-card" + (engChecked[i] ? " checked" : "");
+      btn.innerHTML = `
+        <div class="eng-em">${item.em}</div>
+        <div class="eng-body">
+          <div class="eng-word-row">
+            <span class="eng-word">${item.w}</span>
+            <span class="eng-pron">[${item.pron}]</span>
+          </div>
+          <div class="eng-ko">${item.ko}</div>
+          <div class="eng-ex">${item.ex}</div>
+        </div>
+        <span class="eng-spk">${engChecked[i] ? "✓ 완료" : "🔊 듣기"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        playSfx("click");
+        speakEngWord(item.w);
+        engChecked[i] = true;
+        renderEngWordModal();
+      });
+      list.appendChild(btn);
+    });
+    const doneBtn = document.getElementById("engCompleteBtn");
+    const alreadyDone = engMissionIdx >= 0 && isDone(activeKid, engMissionIdx);
+    doneBtn.classList.toggle("already", alreadyDone);
+    doneBtn.textContent = alreadyDone ? "⭐ 오늘 3단어 미션 완료! (닫기)" : "✅ 3단어 모두 읽었어요! (완료 체크)";
+  }
+
+  function openEngWordModal(idx) {
+    engMissionIdx = idx;
+    engDayIdx = engTodayIdx();
+    const alreadyDone = idx >= 0 && isDone(activeKid, idx);
+    engChecked = alreadyDone ? [true, true, true] : [false, false, false];
+    renderEngWordModal();
+    document.getElementById("engWordModal").classList.add("open");
+  }
+
+  function closeEngWordModal() {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    document.getElementById("engWordModal").classList.remove("open");
+  }
+
+  document.getElementById("closeEngWord").addEventListener("click", () => { playSfx("click"); closeEngWordModal(); });
+  document.getElementById("engWordModal").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("engWordModal")) closeEngWordModal();
+  });
+  document.getElementById("engPrevDay").addEventListener("click", () => {
+    playSfx("click");
+    engDayIdx = (engDayIdx - 1 + ENG_WORDS_DAYS.length) % ENG_WORDS_DAYS.length;
+    engChecked = [false, false, false];
+    renderEngWordModal();
+  });
+  document.getElementById("engNextDay").addEventListener("click", () => {
+    playSfx("click");
+    engDayIdx = (engDayIdx + 1) % ENG_WORDS_DAYS.length;
+    engChecked = [false, false, false];
+    renderEngWordModal();
+  });
+  document.getElementById("engCompleteBtn").addEventListener("click", () => {
+    if (engMissionIdx >= 0 && !isDone(activeKid, engMissionIdx)) {
+      toggleMission(engMissionIdx);
+    } else {
+      playSfx("click");
+    }
+    closeEngWordModal();
+  });
 
   // BGM (mp3 through <audio> — iPhone plays it after a tap; AudioContext does not exist there)
   const bgmAudio = document.getElementById("bgmAudio");
