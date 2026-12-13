@@ -5619,7 +5619,7 @@
           <div class="eng-ko">${item.ko}</div>
           <div class="eng-ex">${item.ex}</div>
         </div>
-        <span class="eng-spk">${engChecked[i] ? "✓ 완료" : "🔊 듣기"}</span>
+        <span class="eng-spk">${engSpeakingIdx === i ? `🔊 ${engSpeakingRep}/3 따라해요!` : (engChecked[i] ? "✓ 완료" : "🔊 듣기")}</span>
       `;
       btn.addEventListener("click", () => {
         playSfx("click");
@@ -5636,12 +5636,14 @@
   }
 
   let engSpeakingIdx = -1;
+  let engSpeakingRep = 0;
   let engAutoSeq = 0;
   let engAutoTimer = null;
 
   function stopEngAuto() {
     engAutoSeq++;
     engSpeakingIdx = -1;
+    engSpeakingRep = 0;
     if (engAutoTimer) { clearTimeout(engAutoTimer); engAutoTimer = null; }
     if (engAudioEl) {
       try {
@@ -5688,23 +5690,29 @@
     const ab = document.getElementById("engAutoBtn");
     if (ab) ab.textContent = "⏹ 읽어주기 멈춤";
 
-    function step(i) {
+    function step(i, rep) {
       if (seq !== engAutoSeq) return;
       if (i >= d.words.length) {
         engSpeakingIdx = -1;
+        engSpeakingRep = 0;
         if (ab) ab.textContent = "🔊 3단어 처음부터 다시 듣기";
         renderEngWordModal();
         return;
       }
       engSpeakingIdx = i;
-      engChecked[i] = true;
+      engSpeakingRep = rep;
+      if (rep === 3) engChecked[i] = true;
       renderEngWordModal();
       speakAndWait(d.words[i].w, seq, () => {
         if (seq !== engAutoSeq) return;
-        engAutoTimer = setTimeout(() => step(i + 1), 650);
+        if (rep < 3) {
+          engAutoTimer = setTimeout(() => step(i, rep + 1), 1250);
+        } else {
+          engAutoTimer = setTimeout(() => step(i + 1, 1), 1100);
+        }
       });
     }
-    step(0);
+    step(0, 1);
   }
 
   function engWordMissionIndex(missions) {
